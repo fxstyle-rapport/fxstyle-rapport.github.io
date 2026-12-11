@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rapport 8 Déc</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --fg:#1c2127; --muted:#5d6670; --line:#e3e1da; --soft:#efede6;
+  --accent:#0f5d73; --accent-soft:#dcecf0;
+  --bear:#b3261e; --bear-bg:#fbe7e5; --bull:#1c7a45; --bull-bg:#def2e6; --neu:#5d6670; --neu-bg:#e9e8e3;
+  --warn:#8a5a00; --warn-bg:#fdf0d2; --gold:#a8791a;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171a; --card:#1c2024; --fg:#e8e9ea; --muted:#9aa3ab; --line:#2f353b; --soft:#23282d;
+  --accent:#6bc0d6; --accent-soft:#17323a;
+  --bear:#ff8a80; --bear-bg:#3a1f1d; --bull:#7fd6a0; --bull-bg:#173324; --neu:#9aa3ab; --neu-bg:#2a2f34;
+  --warn:#f2c46b; --warn-bg:#352a10; --gold:#e0b44f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171a; --card:#1c2024; --fg:#e8e9ea; --muted:#9aa3ab; --line:#2f353b; --soft:#23282d;
+  --accent:#6bc0d6; --accent-soft:#17323a;
+  --bear:#ff8a80; --bear-bg:#3a1f1d; --bull:#7fd6a0; --bull-bg:#173324; --neu:#9aa3ab; --neu-bg:#2a2f34;
+  --warn:#f2c46b; --warn-bg:#352a10; --gold:#e0b44f; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:env(safe-area-inset-top,0px) calc(48px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.01em}
+h2{font-size:22px;margin:44px 0 14px;scroll-margin-top:64px}
+h3{font-size:16px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.top{padding:30px 0 18px;border-bottom:1px solid var(--line)}
+header.top p{color:var(--muted);margin-top:8px}
+nav.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 4px;-webkit-overflow-scrolling:touch}
+nav.sticky a{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:500;color:var(--fg);padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+nav.sticky a:hover{border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.card+.card{margin-top:12px}
+.lead{border-left:5px solid var(--accent);background:var(--accent-soft)}
+.lead h2{margin:0 0 8px;font-size:19px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid .card+.card{margin-top:0}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.bear{background:var(--bear-bg);color:var(--bear)}
+.bull{background:var(--bull-bg);color:var(--bull)}
+.neu{background:var(--neu-bg);color:var(--neu)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:10px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.tile .l{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tile .v{font-family:"Space Grotesk",Inter,sans-serif;font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12.5px;color:var(--muted)}
+.tile .v.dn{color:var(--bear)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 150px;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.flow>div b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:14px;margin-bottom:2px}
+.flow .arr{flex:0 0 auto;min-width:0;border:0;background:none;padding:0;align-self:center;color:var(--muted);font-size:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:13px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:18px;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details[open] summary{border-bottom:1px solid var(--line);background:var(--soft)}
+.dbody{padding:14px 16px}
+.dbody p:last-child{margin-bottom:0}
+.gauge{position:relative;height:14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin:28px 0 32px}
+.gauge .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.85}
+.gauge .tick{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--fg)}
+.gauge .lab{position:absolute;font-size:11.5px;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
+.gauge .lab.t{top:-24px}.gauge .lab.b{top:20px}
+.bars{display:grid;gap:6px;margin:10px 0}
+.bar{display:grid;grid-template-columns:110px 1fr 72px;gap:10px;align-items:center;font-size:13.5px}
+.bar .nm{font-weight:600}
+.bar .tr{height:12px;background:var(--soft);border-radius:0 6px 6px 0;position:relative}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.bar .fl.d{background:var(--bear)}.bar .fl.u{background:var(--bull)}
+.bar .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:480px){.bar{grid-template-columns:84px 1fr 62px}}
+.note{font-size:13px;color:var(--muted)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--warn);background:var(--warn-bg);border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px}
+.callout b{color:var(--warn)}
+.src li{font-size:13.5px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.q{font-size:17px;font-weight:600;margin:0 0 8px;max-width:none}
+.tile .v.up{color:var(--bull)}
+.tl{display:grid;gap:0;margin:10px 0}
+.tl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.tl>div:first-child{border-top:0}
+.tl .t{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.tl .t b{display:block;color:var(--fg)}
+@media (max-width:480px){.tl>div{grid-template-columns:78px 1fr}}
+.bars .grp,.lad.grp{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:10px 0 2px;display:block}
+.lad{display:grid;grid-template-columns:78px 1fr 100px;gap:10px;align-items:center;font-size:13.5px;margin:4px 0}
+.lad .nm{font-weight:600}
+.lad .trk{position:relative;height:22px;min-width:0}
+.lad .bx{position:absolute;top:5px;height:12px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:3px}
+.lad .t50{position:absolute;top:2px;height:18px;width:0;border-left:2px solid var(--accent)}
+.lad .t60{position:absolute;top:6px;height:10px;width:0;border-left:1px dashed var(--accent)}
+.lad .mk{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--fg);background:var(--neu)}
+.lad .mk.up{background:var(--bull)}
+.lad .mk.dn{background:var(--bear)}
+.lad .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+.lad.hd .trk{height:20px}
+.lad.hd .lb{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){.lad{grid-template-columns:62px 1fr 84px;gap:6px}.lad .vl{font-size:12.5px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.legend .k1{width:18px;height:10px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:3px}
+.legend .k2{width:0;height:12px;border-left:2px solid var(--accent)}
+.legend .k3{width:0;height:10px;border-left:1px dashed var(--accent)}
+.legend .k4{width:12px;height:12px;border-radius:50%;background:var(--neu);box-shadow:0 0 0 1.5px var(--fg)}
+.new{font-size:13.5px;color:var(--muted);margin-top:10px}
+.new b{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.tile .v.up{color:var(--bull)}
+.k5{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sgn{font-variant-numeric:tabular-nums;font-weight:700;text-align:center}
+.tot{font-size:15px;font-weight:600;margin:10px 0 0}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Rapport du jour · Mardi 8 décembre 2026 · Relevé vers 13h15, heure de Shanghai (UTC+8)</div>
+  <h1>Risk-off modéré avant la Fed : Wall Street lâche, le VIX remonte à 23 et le yen reste faible</h1>
+  <p>Toutes les heures sont à l'heure de Shanghai. J'ai lu tes 35 captures (32 graphiques, 3 calendriers) et tes notes, puis recalculé chaque boîte asiatique sur des barres horaires. La boîte du jour se termine à 15h : <b>elle est encore en formation</b>, ses niveaux peuvent bouger.</p>
+  <p class="new"><b>Nouveau dans ce rapport :</b> la note de mon rapport d'hier contre ce qui s'est vraiment passé (chaque niveau, chaque appel) ; un score risk-on / risk-off construit avec 13 indicateurs, chaque ligne visible ; et la réaction du prix heure par heure à chaque annonce du matin.</p>
+</header>
+
+<nav class="sticky" aria-label="Sections">
+  <a href="#resume">Résumé</a><a href="#contexte">Contexte</a><a href="#regime">Risk on/off</a><a href="#annonces">Annonces</a><a href="#reaction">Réaction</a><a href="#boites">Boîtes</a><a href="#bulletin">Bulletin d'hier</a><a href="#lectures">Tes lectures</a><a href="#suite">La suite</a><a href="#ecarts">Écarts</a><a href="#limites">Limites</a><a href="#sources">Sources</a>
+</nav>
+
+<section id="resume" style="margin-top:22px">
+  <div class="card lead">
+    <p class="eyebrow">En dix secondes</p>
+    <p class="q">Verdict : risk-off modéré, sans panique. Sur 13 indicateurs de tes captures, 9 vont dans le sens de la peur, 2 sont neutres et 2 vont à contre-sens (USDJPY et EURJPY).</p>
+    <ul>
+      <li><b>Le contexte.</b> Lundi, le Nasdaq a perdu 1,49 % et le S&amp;P 500 1,02 % ; le VIX a fini à 23,26. Il reste environ 38 heures avant la décision de la Fed (jeudi 03h), une hausse de 25 pb étant attendue. Ce n'est pas une peur « de refuge » : le yen est faible et le rendement US reste près de 5 %.</li>
+      <li><b>Les annonces du matin.</b> PIB japonais révisé à −0,8 % annualisé (première estimation : −0,1 %). RBA : 4,85 % inchangé, à l'unanimité, avec un ton ferme. Chine : exportations +30,2 %, importations +41,8 %. NAB australien en forte baisse (confiance −19, conditions −11).</li>
+      <li><b>Ce que le prix a fait.</b> La plus grosse réaction tombe entre 08h et 09h, l'heure du NAB : AUDUSD −15,5 pips, AUDNZD −34,3 pips, AUDJPY −25,7 pips, or −14,6 $. Le yen n'a pas réagi au PIB et l'AUDUSD n'a pas réagi à la RBA (mais l'AUDNZD a perdu 15,2 pips pendant cette heure).</li>
+      <li><b>Bulletin d'hier.</b> Sur 8 appels de mon rapport, 4 tenus et 4 invalidés. Trois des quatre échecs sont des paires AUD : même thème (AUD faible), mais à des heures différentes, donc pas un seul coup.</li>
+      <li><b>Tes lectures.</b> 13 de tes 17 lectures sont confirmées (le pétrole par les sources seulement, faute de capture). Quatre nuances : les supports du yen (non mesurables), EURJPY (pas sous une EMA), USDJPY (plutôt haussier que mitigé en H4) et la RBA (taux neutre, ton ferme).</li>
+    </ul>
+  </div>
+</section>
+
+<h2>Les chiffres de tes captures</h2>
+<div class="tiles">
+  <div class="tile"><div class="l">US 10 ans</div><div class="v">4,991 %</div><div class="s">hier 17h45 : 5,032 %</div></div>
+  <div class="tile"><div class="l">Australie 10 ans</div><div class="v dn">4,778 %</div><div class="s">hier : 4,848 % · tu écris 4,77</div></div>
+  <div class="tile"><div class="l">Écart US − AU</div><div class="v">21,3 pb</div><div class="s">hier : 18,4 pb</div></div>
+  <div class="tile"><div class="l">VIX</div><div class="v">23,25</div><div class="s">hier : 21,59 · clôture lundi 23,26</div></div>
+  <div class="tile"><div class="l">DXY</div><div class="v">104,757</div><div class="s">hier : 104,742</div></div>
+  <div class="tile"><div class="l">USDJPY</div><div class="v">160,552</div><div class="s">H4 · collé à l'EMA 20</div></div>
+  <div class="tile"><div class="l">Or (OANDA)</div><div class="v up">3 772,6</div><div class="s">hier : 3 785,5</div></div>
+  <div class="tile"><div class="l">Nikkei 225</div><div class="v dn">59 759,88</div><div class="s">sous l'EMA 20 et 50</div></div>
+</div>
+<p class="note">Valeurs lues dans l'en-tête de chaque capture (12h29 à 13h00). Les comparaisons « hier » viennent de mon rapport du 7 déc. (captures de 17h45).</p>
+
+<h2 id="contexte">Le contexte du marché</h2>
+<p>Ce que disent les sources du 7 et du 8 décembre 2026, en quatre blocs. Les articles de 2025 qui ressortent aussi à ces dates sont écartés (voir « Écarts »).</p>
+<div class="grid">
+  <div class="card"><h3>Actions</h3>
+    <ul>
+      <li><b>Lundi à Wall Street :</b> Nasdaq −1,49 %, S&amp;P 500 −1,02 % (7 222,54), Dow −0,67 %, Russell 2000 −1,72 %. VIX +7,3 % à 23,26.</li>
+      <li><b>Causes citées :</b> doutes sur les dépenses d'IA (Nvidia, Tesla), arrêt brutal des discussions de fusion Tesla–SpaceX, et des emplois de novembre en baisse de 6 000.</li>
+      <li><b>Asie ce matin :</b> le Nikkei a perdu jusqu'à 1,37 % à l'ouverture, puis le Kospi et le Nikkei sont repassés dans le vert. Sur ta capture H4, le Nikkei reste sous ses deux EMA.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Fed et taux</h3>
+    <ul>
+      <li><b>Réunion les 8 et 9 déc.</b> Décision mercredi 9 à 14h (heure de New York), soit <b>jeudi 10 à 03h chez toi</b>, puis conférence du président Kevin Warsh.</li>
+      <li><b>Attendu :</b> +25 pb, de 3,75–4,00 % à 4,00–4,25 %, malgré les emplois. Probabilité : 94 à 100 % selon l'article (voir « Écarts »).</li>
+      <li><b>RBA :</b> 4,85 % maintenu à l'unanimité après cinq hausses en 2026, le plus haut depuis 2008. Politique « restrictive pour un temps », inflation au-dessus de 3 % une grande partie de 2027. Bullock : le travail n'est pas terminé.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Dollar et yen</h3>
+    <ul>
+      <li><b>Dollar :</b> plus haut de 21 mois la semaine dernière (Reuters). L'indice a perdu 0,26 % lundi et est à plat ce matin.</li>
+      <li><b>Yen :</b> USDJPY autour de 160,5. La BoJ se réunit les 17 et 18 déc. (décision vendredi 18) : hausse de 1,25 à 1,50 % attendue, environ 80 % selon les swaps fin novembre. Le risque d'intervention près de 160 freine la hausse d'USDJPY.</li>
+      <li><b>Euro et AUD :</b> l'AUD vaut 0,6562 contre le dollar tôt ce matin (−0,27 %, Reuters).</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Or et pétrole</h3>
+    <ul>
+      <li><b>Or :</b> novembre était sa troisième baisse mensuelle, environ −15 % sur l'année, à cause des hausses de taux. Ce matin, il rebondit : 3 747,70 → 3 795,35  $ (mon flux).</li>
+      <li><b>Pétrole :</b> le Brent a reculé de 0,76 % à 89,21 $ ce matin ; l'Agence internationale de l'énergie prévoit un retour à l'excédent ce trimestre (Reuters, 8 déc.). Il était à 92,94 $ le 3 déc. et autour de 90 $ vendredi.</li>
+      <li><b>Chine :</b> les importations de brut sont à leur plus haut rythme quotidien depuis février.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="regime">Risk-on ou risk-off ? Le score en 13 lignes</h2>
+<p>Règle : pour chaque indicateur de tes captures H4, je regarde où est le prix par rapport à l'EMA 20 et à l'EMA 50. <b>Peur (+1)</b> : le prix est du côté classique de la peur (VIX et or au-dessus ; actions, rendements, AUD, NZD et paires du yen en dessous). <b>Neutre (0)</b> : entre les deux EMA. <b>Contre (−1)</b> : de l'autre côté. Les seuils sont mon choix : +9 ou plus = risk-off franc ; +4 à +8 = modéré ; −3 à +3 = neutre ; −4 ou moins = risk-on.</p>
+<div class="tw"><table style="min-width:760px">
+<thead><tr><th>Indicateur</th><th class="num">Prix</th><th class="num">EMA 20 / EMA 50</th><th>Position</th><th class="num">Écart à l'EMA 20 / 50</th><th>Signal</th></tr></thead>
+<tbody>
+<tr><td><b>VIX</b></td><td class="num">23,25</td><td class="num">21,75 / 22,57</td><td>au-dessus des deux</td><td class="num">+1,50 / +0,68</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>S&amp;P 500 (CFD)</b></td><td class="num">7 253,32</td><td class="num">7 300,13 / 7 316,75</td><td>sous les deux</td><td class="num">−0,64 % / −0,87 %</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>Nasdaq 100 (CFD)</b></td><td class="num">26 618,3</td><td class="num">26 835,7 / 26 904,6</td><td>sous les deux</td><td class="num">−0,81 % / −1,06 %</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>Nikkei 225</b></td><td class="num">59 759,88</td><td class="num">59 845,37 / 60 410,27</td><td>sous les deux</td><td class="num">−0,14 % / −1,08 %</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>Or (OANDA)</b></td><td class="num">3 772,57</td><td class="num">3 734,31 / 3 697,69</td><td>au-dessus des deux</td><td class="num">+1,02 % / +2,03 %</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>US 10 ans (rendement)</b></td><td class="num">4,991 %</td><td class="num">5,021 / 5,012</td><td>sous les deux</td><td class="num">−3,0 pb / −2,1 pb</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>Australie 10 ans (rendement)</b></td><td class="num">4,778 %</td><td class="num">4,849 / 4,871</td><td>sous les deux</td><td class="num">−7,1 pb / −9,3 pb</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>AUDUSD</b></td><td class="num">0,65572</td><td class="num">0,65918 / 0,66171</td><td>sous les deux</td><td class="num">−34,6 pips / −59,9 pips</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>NZDUSD</b></td><td class="num">0,53985</td><td class="num">0,53979 / 0,54216</td><td>entre les deux</td><td class="num">+0,6 pips / −23,1 pips</td><td><span class="pill neu">Neutre</span></td></tr>
+<tr><td><b>AUDJPY</b></td><td class="num">105,264</td><td class="num">105,813 / 106,033</td><td>sous les deux</td><td class="num">−54,9 pips / −76,9 pips</td><td><span class="pill bear">Peur</span></td></tr>
+<tr><td><b>USDJPY (yen)</b></td><td class="num">160,552</td><td class="num">160,531 / 160,250</td><td>au-dessus des deux</td><td class="num">+2,1 pips / +30,2 pips</td><td><span class="pill bull">Contre</span></td></tr>
+<tr><td><b>EURJPY</b></td><td class="num">174,353</td><td class="num">174,158 / 174,290</td><td>au-dessus des deux</td><td class="num">+19,5 pips / +6,3 pips</td><td><span class="pill bull">Contre</span></td></tr>
+<tr><td><b>DXY (dollar)</b></td><td class="num">104,757</td><td class="num">104,787 / 104,572</td><td>entre les deux</td><td class="num">−0,03 / +0,19</td><td><span class="pill neu">Neutre</span></td></tr>
+</tbody></table></div>
+<div class="card" style="margin-top:12px">
+  <p class="tot">Total : 9 peur, 2 neutres, 2 contre = <b>+7</b> sur 13 → risk-off modéré.</p>
+  <ul>
+    <li><b>Pourquoi modéré.</b> Les indicateurs de peur sont tous du même côté (actions, VIX, or, rendements, AUD), mais USDJPY et EURJPY disent le contraire, et le VIX, à 23, est loin du pic de novembre (environ 36 sur ta capture).</li>
+    <li><b>Quel type de risk-off.</b> Interprétation de ma part : deux moteurs, la valorisation de l'IA et une Fed qui monte ses taux alors que l'emploi baisse. Ce n'est pas un réflexe de refuge : le yen ne monte pas, le rendement US reste autour de 5 %.</li>
+    <li><b>Attention.</b> Ces 13 lignes ne sont pas indépendantes : AUDUSD, AUDJPY et le rendement australien racontent en partie la même histoire (l'AUD).</li>
+  </ul>
+</div>
+
+<h2 id="annonces">Les annonces du matin, expliquées</h2>
+<p>Chiffres de tes trois calendriers (heure de Shanghai). « Prévu » et « précédent » sont ceux de ta capture. Les colonnes « Lecture » et « Effet » sont mon interprétation, sauf mention de source.</p>
+<div class="tw"><table style="min-width:900px">
+<thead><tr><th>Heure</th><th>Annonce</th><th class="num">Réel / prévu / précédent</th><th>Lecture</th><th>Effet attendu</th></tr></thead>
+<tbody>
+<tr><td>07h50</td><td><b>Japon · PIB T3 révisé</b> (t/t)</td><td class="num">−0,2 % / 0,0 % / 0,0 %</td><td><span class="pill bear">Moins bon</span></td><td>Économie en recul au T3. Annualisé : −0,8 % contre −0,1 % prévu (1re estimation : −0,1 %).</td></tr>
+<tr><td>07h50</td><td>Japon · composantes du PIB</td><td class="num">Investissement +1,8 % / 1,6 % · conso privée −0,2 % / −0,3 % · demande extérieure −0,7 % / −0,6 %</td><td><span class="pill warn">Mixte</span></td><td>Investissement et consommation sont meilleurs que prévu, donc la baisse vient d'ailleurs (stocks, investissement public ou logement). Je n'ai pas trouvé de source qui le détaille.</td></tr>
+<tr><td>07h30</td><td><b>Japon · dépenses des ménages</b> (a/a, m/m)</td><td class="num">−1,4 % / −2,1 % / −6,8 %<br>+1,9 % / +0,5 % / −2,8 %</td><td><span class="pill bull">Meilleur</span></td><td>Rebond après un septembre très faible. Soutient l'argument d'une hausse de la BoJ.</td></tr>
+<tr><td>07h30</td><td><b>Japon · revenu salarial total</b> (oct.)</td><td class="num">3,6 % / 3,8 % / 4,4 %</td><td><span class="pill bear">Moins bon</span></td><td>Ralentissement nominal ; les salaires réels ralentissent à +0,9 % (investingLive, un seul article). Heures sup. : 4,00 % contre 5,00 %.</td></tr>
+<tr><td>07h50</td><td><b>Japon · balance courante ajustée</b> (oct.)</td><td class="num">1,18 T / 2,32 T / 1,82 T</td><td><span class="pill bear">Bien plus bas</span></td><td>Excédent presque divisé par deux. Lecture classique : moins de demande naturelle de yens.</td></tr>
+<tr><td>11h35</td><td><b>Japon · adjudication JGB 30 ans</b></td><td class="num">3,931 % / n.d. / 3,847 %</td><td><span class="pill neu">Plus haut</span></td><td>+8,4 pb par rapport à la dernière. Effet sur le yen ambigu : taux plus hauts, mais inquiétude budgétaire.</td></tr>
+<tr><td>08h01</td><td><b>Royaume-Uni · BRC ventes au détail</b> (nov., a/a)</td><td class="num">0,2 % / 1,3 % / 1,1 %</td><td><span class="pill bear">Très en dessous</span></td><td>Consommation britannique faible : léger négatif pour la livre.</td></tr>
+<tr><td>08h30</td><td><b>Australie · NAB confiance</b> (nov.)</td><td class="num">−19 / n.d. / −15</td><td><span class="pill bear">Plus bas</span></td><td>Nouveau recul (octobre : −15). Négatif pour l'AUD.</td></tr>
+<tr><td>08h30</td><td><b>Australie · NAB conditions</b> (nov.)</td><td class="num">−11 / n.d. / −2</td><td><span class="pill bear">Chute de 9 points</span></td><td>Les entreprises ressentent les cinq hausses de la RBA. Négatif pour l'AUD, mais ça réduit aussi la pression pour une 6e hausse.</td></tr>
+<tr><td>08h30</td><td>Australie · permis de construire (oct.) et permis de maisons privées</td><td class="num">−1,1 % m/m · +5,1 % a/a · −2,5 %<br>(tous = prévu)</td><td><span class="pill neu">Conforme</span></td><td>Aucune surprise.</td></tr>
+<tr><td>10h30</td><td><b>Chine · exportations</b> (nov., a/a)</td><td class="num">+30,2 % / 30,5 % / 35,2 %</td><td><span class="pill neu">Un peu sous</span></td><td>Ralentissement mais niveau très élevé.</td></tr>
+<tr><td>10h30</td><td><b>Chine · importations</b> (nov., a/a)</td><td class="num">+41,8 % / 40,0 % / 41,6 %</td><td><span class="pill bull">Au-dessus</span></td><td>Demande chinoise forte (brut à son plus haut quotidien depuis février, investingLive). Positif pour l'AUD, premier client de l'Australie.</td></tr>
+<tr><td>10h30</td><td>Chine · solde commercial</td><td class="num">117,54 Md$ / 120,40 / 105,28</td><td><span class="pill neu">Un peu sous</span></td><td>Excédent plus grand qu'en octobre, un peu sous les attentes.</td></tr>
+<tr><td>11h30</td><td><b>Australie · RBA</b></td><td class="num">4,85 % / 4,85 % / 4,85 %</td><td><span class="pill neu">Maintien</span></td><td>Décision unanime après un vote 6–3 en novembre. Ton ferme : politique restrictive « pour un temps », chômage plus haut que prévu, logement mou.</td></tr>
+</tbody></table></div>
+
+<h2 id="reaction">Ce que le prix a fait, heure par heure</h2>
+<p>Variation de la barre horaire (ouverture → clôture), en pips ; l'or en dollars. En gras : au moins 9 pips (10 $ pour l'or). Une heure contient plusieurs annonces, donc c'est une coïncidence d'horaire, pas une preuve de cause.</p>
+<div class="tw"><table style="min-width:860px">
+<thead><tr><th>Heure</th><th>Annonces</th><th class="num">AUDUSD</th><th class="num">AUDNZD</th><th class="num">USDJPY</th><th class="num">EURUSD</th><th class="num">GBPUSD</th><th class="num">Or</th><th>Lecture</th></tr></thead>
+<tbody>
+<tr><td><b>07h–08h</b></td><td>Japon : ménages 07h30, salaires 07h30, PIB 07h50</td><td class="num">−1,1 pips</td><td class="num">−8,9 pips</td><td class="num">+0,3 pips</td><td class="num">+4,2 pips</td><td class="num">+4,3 pips</td><td class="num">−2,0 $</td><td>Le yen ne bouge pas malgré un PIB révisé à la baisse.</td></tr>
+<tr><td><b>08h–09h</b></td><td>UK BRC 08h01 · Australie : NAB et permis de construire 08h30</td><td class="num"><b>−15,5 pips</b></td><td class="num"><b>−34,3 pips</b></td><td class="num">−0,6 pips</td><td class="num">+0,2 pips</td><td class="num">−5,3 pips</td><td class="num"><b>−14,6 $</b></td><td>Seule vraie réaction du matin : l'AUD recule, avec l'or. Cela coïncide avec la chute du NAB.</td></tr>
+<tr><td><b>09h–10h</b></td><td>Rien au calendrier</td><td class="num">+1,2 pips</td><td class="num">+8,7 pips</td><td class="num">−5,7 pips</td><td class="num">+0,2 pips</td><td class="num">−0,6 pips</td><td class="num"><b>+20,6 $</b></td><td>L'or gagne 0,55 % sans annonce au calendrier : non expliqué.</td></tr>
+<tr><td><b>10h–11h</b></td><td>Chine : commerce extérieur 10h30</td><td class="num">−0,5 pips</td><td class="num">+2,1 pips</td><td class="num"><b>+12,6 pips</b></td><td class="num">−5,9 pips</td><td class="num">−4,1 pips</td><td class="num">−2,9 $</td><td>L'AUD ne réagit pas aux importations chinoises ; le yen perd 12,6 pips, cause inconnue.</td></tr>
+<tr><td><b>11h–12h</b></td><td>RBA 11h30 · adjudication JGB 30 ans 11h35</td><td class="num">−0,8 pips</td><td class="num"><b>−15,2 pips</b></td><td class="num">+4,8 pips</td><td class="num">+0,7 pips</td><td class="num">+0,4 pips</td><td class="num">+5,2 $</td><td>RBA attendue : AUDUSD ne bouge pas, mais l'AUD recule de 15,2 pips contre le NZD.</td></tr>
+<tr><td><b>12h–13h</b></td><td>Conférence de presse de Bullock 12h30</td><td class="num">−3,2 pips</td><td class="num">0,0 pips</td><td class="num"><b>+9,6 pips</b></td><td class="num">−4,7 pips</td><td class="num">−7,2 pips</td><td class="num"><b>−11,4 $</b></td><td>Le dollar monte contre l'euro, la livre, l'AUD, le yen et l'or : mouvement de dollar, pas de Bullock.</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">La barre 13h–14h est en cours à l'heure du relevé et n'est pas dans ce tableau. AUDJPY, dans la même heure que le NAB : −25,7 pips.</p>
+
+<h2 id="boites">Les boîtes du jour, en formation</h2>
+<p>Boîte = plus haut et plus bas depuis 07h. Il est environ 13h15 : il reste moins de deux heures. Le 60 % vendeur se mesure depuis le bas, le 60 % acheteur depuis le haut. Une cassure ne se juge qu'après 15h. Près du haut : <b>USDJPY, EURJPY, EURGBP</b>. Près du bas : <b>AUDNZD, EURUSD, GBPUSD</b>.</p>
+<div class="card">
+<div class="lad hd"><span></span><span class="trk"><span class="lb" style="left:21.4%">bas</span><span class="lb" style="left:39.3%">50 %</span><span class="lb" style="left:57.1%">haut</span></span><span></span></div>
+<span class="lad grp">Dans la boîte (12) · du plus haut au plus bas</span>
+<div class="lad"><span class="nm">USDJPY</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:55.8%"></span></span><span class="vl">96 %</span></div>
+<div class="lad"><span class="nm">EURJPY</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:54.0%"></span></span><span class="vl">91 %</span></div>
+<div class="lad"><span class="nm">EURGBP</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:50.0%"></span></span><span class="vl">80 %</span></div>
+<div class="lad"><span class="nm">EURAUD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:41.5%"></span></span><span class="vl">56 %</span></div>
+<div class="lad"><span class="nm">AUDJPY</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:41.0%"></span></span><span class="vl">55 %</span></div>
+<div class="lad"><span class="nm">NZDUSD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:38.5%"></span></span><span class="vl">48 %</span></div>
+<div class="lad"><span class="nm">GBPAUD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:38.4%"></span></span><span class="vl">48 %</span></div>
+<div class="lad"><span class="nm">AUDUSD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:33.8%"></span></span><span class="vl">35 %</span></div>
+<div class="lad"><span class="nm">Or</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:33.2%"></span></span><span class="vl">33 %</span></div>
+<div class="lad"><span class="nm">AUDNZD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:30.9%"></span></span><span class="vl">26 %</span></div>
+<div class="lad"><span class="nm">EURUSD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:25.6%"></span></span><span class="vl">12 %</span></div>
+<div class="lad"><span class="nm">GBPUSD</span><span class="trk"><span class="bx" style="left:21.4%;width:35.7%"></span><span class="t60" style="left:35.7%"></span><span class="t60" style="left:42.9%"></span><span class="t50" style="left:39.3%"></span><span class="mk " style="left:25.1%"></span></span><span class="vl">10 %</span></div>
+  <div class="legend"><span><i class="k1"></i>boîte</span><span><i class="k2"></i>50 %</span><span><i class="k3"></i>zone 40 % / 60 %</span><span><i class="k4"></i>dernier prix</span><span>0 % = bas, 100 % = haut</span></div>
+</div>
+<div class="tw" style="margin-top:12px"><table>
+<thead><tr><th>Paire</th><th class="num">Haut</th><th class="num">Bas</th><th class="num">Largeur</th><th class="num">50&nbsp;%</th><th class="num">60&nbsp;% vendeur</th><th class="num">60&nbsp;% acheteur</th><th class="num">Dernier</th></tr></thead>
+<tbody>
+<tr><td><b>AUDJPY</b></td><td class="num">105,589</td><td class="num">105,069</td><td class="num">52,0 pips</td><td class="num">105,329</td><td class="num">105,381</td><td class="num">105,277</td><td class="num"><b>105,354</b></td></tr>
+<tr><td><b>AUDUSD</b></td><td class="num">0,65840</td><td class="num">0,65514</td><td class="num">32,6 pips</td><td class="num">0,65677</td><td class="num">0,65710</td><td class="num">0,65644</td><td class="num"><b>0,65627</b></td></tr>
+<tr><td><b>AUDNZD</b></td><td class="num">1,22072</td><td class="num">1,21300</td><td class="num">77,2 pips</td><td class="num">1,21686</td><td class="num">1,21763</td><td class="num">1,21609</td><td class="num"><b>1,21504</b></td></tr>
+<tr><td><b>EURAUD</b></td><td class="num">1,65856</td><td class="num">1,65092</td><td class="num">76,4 pips</td><td class="num">1,65474</td><td class="num">1,65550</td><td class="num">1,65398</td><td class="num"><b>1,65521</b></td></tr>
+<tr><td><b>GBPAUD</b></td><td class="num">1,98272</td><td class="num">1,97401</td><td class="num">87,1 pips</td><td class="num">1,97837</td><td class="num">1,97924</td><td class="num">1,97749</td><td class="num"><b>1,97815</b></td></tr>
+<tr><td><b>EURGBP</b></td><td class="num">0,83688</td><td class="num">0,83623</td><td class="num">6,5 pips</td><td class="num">0,83655</td><td class="num">0,83662</td><td class="num">0,83649</td><td class="num"><b>0,83675</b></td></tr>
+<tr><td><b>EURUSD</b></td><td class="num">1,08770</td><td class="num">1,08606</td><td class="num">16,4 pips</td><td class="num">1,08688</td><td class="num">1,08704</td><td class="num">1,08672</td><td class="num"><b>1,08625</b></td></tr>
+<tr><td><b>GBPUSD</b></td><td class="num">1,30005</td><td class="num">1,29800</td><td class="num">20,5 pips</td><td class="num">1,29902</td><td class="num">1,29923</td><td class="num">1,29882</td><td class="num"><b>1,29821</b></td></tr>
+<tr><td><b>USDJPY</b></td><td class="num">160,551</td><td class="num">160,143</td><td class="num">40,7 pips</td><td class="num">160,347</td><td class="num">160,388</td><td class="num">160,306</td><td class="num"><b>160,535</b></td></tr>
+<tr><td><b>EURJPY</b></td><td class="num">174,416</td><td class="num">174,138</td><td class="num">27,8 pips</td><td class="num">174,277</td><td class="num">174,304</td><td class="num">174,249</td><td class="num"><b>174,391</b></td></tr>
+<tr><td><b>NZDUSD</b></td><td class="num">0,54074</td><td class="num">0,53940</td><td class="num">13,4 pips</td><td class="num">0,54007</td><td class="num">0,54020</td><td class="num">0,53994</td><td class="num"><b>0,54004</b></td></tr>
+<tr><td><b>Or (XAUUSD)</b></td><td class="num">3 804,85</td><td class="num">3 762,54</td><td class="num">42,3 $</td><td class="num">3 783,69</td><td class="num">3 787,92</td><td class="num">3 779,46</td><td class="num"><b>3 776,47</b></td></tr>
+</tbody></table></div>
+<div class="callout"><b>Précautions.</b> Niveaux provisoires jusqu'à 15h. EURGBP : boîte de 6,5 pips, le 60 % est à 3,9 pips du bord. Or : j'utilise la boîte de ta capture (3 804,846 / 3 762,540, OANDA) ; mon flux donne 3 795,35 / 3 761,10, soit 9,5 $ d'écart sur le haut. Les autres paires viennent de barres horaires Twelve Data, à environ 1 pip de ton flux FXCM.</div>
+
+<h2 id="bulletin">Bulletin de notes : mon rapport d'hier contre la réalité <span class="pill bull" style="font-size:12px;vertical-align:middle">Nouveau</span></h2>
+<p>Hier à 18h, j'ai donné pour chaque paire cassée un retour au 50 % et une invalidation au 60 %. Voici ce qui s'est passé de 18h hier à 13h15 aujourd'hui. <b>Tenu</b> : le prix n'a jamais franchi le 60 %. <b>Invalidé</b> : il l'a franchi. R = largeur de la boîte d'hier.</p>
+<div class="tw"><table style="min-width:980px">
+<thead><tr><th>Paire</th><th>Mon appel d'hier</th><th>Pic depuis 18h</th><th>Retour le plus profond</th><th>50&nbsp;% touché ?</th><th>60&nbsp;% franchi ?</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>EURGBP</b></td><td>Cassure haute · 50 % 0,83358 · 60 % 0,83350</td><td>0,83801 (+40,5 pips au-dessus du haut)</td><td>Jamais revenu : plus bas 0,83481, soit 8,5 pips au-dessus du haut</td><td>Non (à 12,3 pips)</td><td>Non</td><td><span class="pill bull">Tenu</span></td></tr>
+<tr><td><b>EURUSD</b></td><td>Cassure haute · 50 % 1,08259 · 60 % 1,08240</td><td>1,08912 (+55,5 pips au-dessus du haut)</td><td>Jamais revenu : plus bas 1,08490, soit 13,3 pips au-dessus du haut</td><td>Non (à 23,1 pips)</td><td>Non</td><td><span class="pill bull">Tenu</span></td></tr>
+<tr><td><b>EURCAD</b></td><td>Cassure haute · 50 % 1,54022 · 60 % 1,54004</td><td>1,55180 (+106,7 pips au-dessus du haut)</td><td>Jamais revenu : plus bas 1,54246, soit 13,3 pips au-dessus du haut</td><td>Non (à 22,3 pips)</td><td>Non</td><td><span class="pill bull">Tenu</span></td></tr>
+<tr><td><b>AUDUSD</b></td><td>Cassure haute · 50 % 0,65804 · 60 % 0,65782</td><td>0,66059 (+14,6 pips au-dessus du haut)</td><td>0,65514 (1,83 R sous le haut : sous le bas de la boîte)</td><td>Oui, auj. 06h</td><td>Oui, auj. 07h</td><td><span class="pill bear">Invalidé</span></td></tr>
+<tr><td><b>GBPUSD</b></td><td>Cassure haute · 50 % 1,29860 · 60 % 1,29841</td><td>1,30084 (+13,1 pips au-dessus du haut)</td><td>1,29790 (0,87 R sous le haut)</td><td>Oui, hier 20h</td><td>Oui, hier 20h</td><td><span class="pill bear">Invalidé</span></td></tr>
+<tr><td><b>AUDJPY</b></td><td>Cassure haute · 50 % 105,788 · 60 % 105,750</td><td>Pas de nouveau pic (max 105,957, sous le haut de la boîte)</td><td>105,069 (2,40 R sous le haut : sous le bas de la boîte)</td><td>Oui, hier 20h</td><td>Oui, hier 20h</td><td><span class="pill bear">Invalidé</span></td></tr>
+<tr><td><b>GBPAUD</b></td><td>Cassure basse · 50 % 1,97347 · 60 % 1,97412</td><td>1,96845 (17,6 pips sous le bas)</td><td>1,98272 (1,92 R au-dessus du bas : au-dessus du haut de la boîte)</td><td>Oui, auj. 01h</td><td>Oui, auj. 03h</td><td><span class="pill bear">Invalidé</span></td></tr>
+<tr><td><b>USDJPY</b></td><td>Cassure basse · 50 % 160,810 · 60 % 160,844</td><td>160,143 (49,5 pips sous le bas)</td><td>Jamais revenu : plus haut 160,551, soit 8,8 pips sous le bas</td><td>Non (à 25,9 pips)</td><td>Non</td><td><span class="pill bull">Tenu</span></td></tr>
+<tr><td><b>EURAUD</b></td><td>Pas d'appel (dans la boîte)</td><td colspan="4">A cassé le haut d'hier (1,64836) : pic 1,65856, soit 102,0 pips au-dessus</td><td><span class="pill bull">Sorti par le haut</span></td></tr>
+<tr><td><b>Or (XAUUSD)</b></td><td>Pas d'appel (dans la boîte)</td><td colspan="4">A cassé le bas d'hier (3 753,19) de 5,5 $ (plus bas 3 747,70), puis remonté</td><td><span class="pill warn">Petite sortie par le bas</span></td></tr>
+<tr><td><b>AUDNZD</b></td><td>Pas d'appel (dans la boîte)</td><td colspan="4">A cassé le bas d'hier (1,22143) : plus bas 1,21300, soit 84,3 pips en dessous</td><td><span class="pill bear">Sorti par le bas</span></td></tr>
+</tbody></table></div>
+<div class="card" style="margin-top:12px">
+  <p class="eyebrow">Ce que ça dit</p>
+  <ul>
+    <li><b>Score : 4 tenus, 4 invalidés</b> sur 8 appels. Le 50 % a été touché dans les mêmes 4 cas.</li>
+    <li><b>Les tenus</b> : EURGBP, EURUSD, EURCAD (cassures hautes de l'euro) et USDJPY (cassure basse). Le prix n'est jamais revenu, il restait à 12 à 26 pips du 50 %.</li>
+    <li><b>Les invalidés</b> : AUDUSD, AUDJPY, GBPAUD et GBPUSD. Les trois paires AUD racontent le même thème, un AUD qui baisse, mais pas au même moment : AUDJPY a franchi son 60 % hier 20h, GBPAUD auj. 03h, AUDUSD auj. 07h. Le NAB (08h30) arrive après les trois : il prolonge la baisse, il ne l'a pas déclenchée. Si on compte les trois pour un seul thème, le bilan devient 4 tenus contre 2 invalidés (interprétation de ma part).</li>
+    <li><b>Sans appel</b> : EURAUD est sorti par le haut (+102,0 pips), AUDNZD par le bas (−84,3 pips), l'or a effleuré le bas d'hier (5,5 $ en dessous).</li>
+    <li><b>Le dollar :</b> Reuters confirme une baisse de l'indice de 0,26 % lundi, puis une journée à plat ce matin. Le déclencheur n'est pas donné.</li>
+    <li><b>Salaires japonais :</b> un article de salaires qui ressortait pour le 8 décembre datait de 2025 et je l'ai écarté. Le chiffre de 2026, sur ton calendrier : revenu salarial total +3,6 %.</li>
+  </ul>
+</div>
+<h3 style="margin:18px 0 8px">Ta règle sur AUDJPY : mise à jour avec lundi</h3>
+<div class="card">
+  <p>Dans mon rapport d'hier, sur 4 séances testées, le prix n'était jamais revenu au 50 % (0) ni n'avait franchi le 60 % (0). Lundi 7 déc. est la 5e séance : cassure haute après 15h (extension de 0,16 R), puis retour au 50 % <b>hier 20h</b> et franchissement du 60 % <b>hier 20h</b>, jusqu'à 2,40 R sous le haut, c'est-à-dire sous le bas de la boîte.</p>
+  <p style="margin-bottom:0"><b>Nouveau décompte sur 5 séances :</b> 1 retour au 50 % et 1 invalidation, et c'est la même séance. Les quatre premières donnaient 0 et 0, la cinquième donne 1 et 1. Dis-moi ce que « respecter » veut dire pour toi (retour au 50 % ou jamais au-delà du 60 %) et j'applique la règle aux autres paires.</p>
+</div>
+
+<h2 id="lectures">Tes lectures contre les chiffres</h2>
+<p>Pour chaque phrase de tes deux messages : où est le prix par rapport aux EMA 20 et 50 sur ta capture, et ce que disent les sources quand il n'y a pas de capture.</p>
+<div class="tw"><table style="min-width:900px">
+<thead><tr><th>Instrument</th><th>Ta lecture</th><th>H4 (EMA 20 / 50)</th><th>m15 / 30 min et boîte</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>AUDUSD</b></td><td>L'AUD est toujours faible contre le dollar.</td><td>H4 : 0,65572, sous l'EMA 20 (0,65918) de 34,6 pips et sous l'EMA 50 (0,66171) de 59,9 pips.</td><td>m15 : sous les deux EMA (0,65659 / 0,65741).</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>JPY, « au niveau de support dans les deux cas en H4 »</b></td><td>AUDJPY et EURJPY (ma lecture de ta phrase) sont sur un support.</td><td>AUDJPY H4 : 105,264, sous l'EMA 20 (105,813) de 54,9 pips et sous l'EMA 50 (106,033) de 76,9 pips. EURJPY H4 : 174,353, au-dessus de l'EMA 20 (174,158) et de l'EMA 50 (174,290).</td><td>Je ne mesure pas les supports horizontaux, seulement les EMA. AUDJPY a fait 105,069 ce matin ; EURJPY est tout en haut de sa boîte (91 %).</td><td><span class="pill neu">Non vérifiable</span></td></tr>
+<tr><td><b>AUDNZD</b></td><td>Baissier aussi.</td><td>H4 : 1,21352, sous l'EMA 20 (1,22093) de 74,1 pips et sous l'EMA 50 (1,22032) de 68,0 pips.</td><td>m15 : sous les deux EMA. Plus bas du jour 1,21300 ; 84,3 pips sous le bas de la boîte d'hier.</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>EURAUD</b></td><td>Complètement haussier.</td><td>H4 : 1,65738, au-dessus l'EMA 20 (1,64583) de 115,5 pips et au-dessus l'EMA 50 (1,64360) de 137,8 pips.</td><td>m15 : au-dessus des deux EMA (1,65505 / 1,65282).</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>GBPAUD</b></td><td>Haussier.</td><td>H4 : 1,98086, au-dessus l'EMA 20 (1,97060) de 102,6 pips et au-dessus l'EMA 50 (1,96819) de 126,7 pips.</td><td>m15 : au-dessus des deux EMA (1,97849 / 1,97626).</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>EURUSD</b></td><td>Sur un niveau de résistance, en range.</td><td>H4 : 1,08621, au-dessus de l'EMA 20 (1,08493), mais à 14,4 pips sous l'EMA 50 (1,08765) : l'EMA 50 fait office de plafond.</td><td>m15 : collé sous les EMA (1,08662 / 1,08659). Boîte étroite (16,4 pips), prix à 12 % de la boîte.</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>EURJPY</b></td><td>Pareil (résistance, range).</td><td>H4 : 174,353, au-dessus de l'EMA 20 (174,158) et de l'EMA 50 (174,290) de 6,3 pips : pas sous une EMA.</td><td>m15 : au-dessus des deux EMA. Boîte de 27,8 pips, prix à 91 %, près du haut.</td><td><span class="pill warn">Nuancé : range oui, résistance EMA non</span></td></tr>
+<tr><td><b>GBPUSD</b></td><td>Baissier, mais en range en m15.</td><td>H4 : 1,29804, sous l'EMA 20 (1,29903) de 9,9 pips et sous l'EMA 50 (1,30247) de 44,3 pips.</td><td>m15 : sous les deux EMA (1,29881 / 1,29913). Boîte de 20,5 pips, prix à 10 % (bas).</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>NZDUSD</b></td><td>Un peu baissier.</td><td>H4 : 0,53985, à 0,6 pip au-dessus de l'EMA 20 (0,53979) et à 23,1 pips sous l'EMA 50 (0,54216).</td><td>m15 : pile sur les EMA (0,54000 / 0,53987).</td><td><span class="pill bull">Confirmé : « un peu »</span></td></tr>
+<tr><td><b>USDJPY</b></td><td>Mitigé.</td><td>H4 : 160,552, à 2,1 pips au-dessus de l'EMA 20 (160,531) et à 30,2 pips au-dessus de l'EMA 50 (160,250).</td><td>30 min : au-dessus des deux EMA (160,391 / 160,446). Prix à 96 % de la boîte.</td><td><span class="pill warn">Nuancé : plutôt haussier, mais collé à l'EMA 20</span></td></tr>
+<tr><td><b>Or</b></td><td>Haussier.</td><td>H4 : 3 772,6, au-dessus de l'EMA 20 (3 734,3) de 1,0 % et de l'EMA 50 (3 697,7) de 2,0 %.</td><td>m15 : un peu sous les EMA (3 777,9 / 3 774,8) ; la bougie 4h est rouge (−0,35 %).</td><td><span class="pill bull">Confirmé en H4</span></td></tr>
+<tr><td><b>Pétrole</b></td><td>Baissier.</td><td>Pas de capture.</td><td>Sources : Reuters du 8 déc. (Brent 89,21 $, excédent prévu par l'AIE) et semaine de −5 $ au 4 déc. (Oilprice).</td><td><span class="pill warn">Confirmé par sources, pas par graphique</span></td></tr>
+<tr><td><b>US 10 ans</b></td><td>Venu à 4,99 %.</td><td>H4 : 4,991 %, sous l'EMA 20 (5,021 %) et l'EMA 50 (5,012 %).</td><td>Hier 17h45 : 5,032 % ; donc −4,1 pb.</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>Australie 10 ans</b></td><td>À 4,77 %.</td><td>H4 : 4,778 % (arrondi : 4,78) ; plus bas de la bougie 4,773 %. Sous l'EMA 20 (4,849) et l'EMA 50 (4,871).</td><td>Hier 17h45 : 4,848 % ; donc −7,0 pb.</td><td><span class="pill bull">Confirmé à 1 pb près</span></td></tr>
+<tr><td><b>Nikkei 225</b></td><td>Sous les EMA.</td><td>H4 : 59 759,88, sous l'EMA 20 (59 845,37) de 0,14 % et sous l'EMA 50 (60 410,27) de 1,08 %.</td><td>Le Nikkei est pourtant repassé dans le vert ce matin (investingLive) : la tendance H4 reste sous les EMA.</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>VIX</b></td><td>À 23.</td><td>H4 : 23,25, au-dessus de l'EMA 20 (21,75) et de l'EMA 50 (22,57).</td><td>Pic de novembre sur ta capture : environ 36 (mèche à 40). Point bas de vendredi : environ 18.</td><td><span class="pill bull">Confirmé</span></td></tr>
+<tr><td><b>RBA</b></td><td>Taux « sorti neutre ».</td><td>Taux : 4,85 %, comme prévu et comme avant. Décision unanime.</td><td>Le taux est inchangé, mais le ton ne l'est pas : politique « restrictive pour un temps », Bullock dit que le travail n'est pas terminé.</td><td><span class="pill warn">Taux neutre, ton ferme</span></td></tr>
+<tr><td><b>EURGBP (sans commentaire)</b></td><td>(pas de commentaire)</td><td>H4 : 0,83667, au-dessus de l'EMA 20 (0,83509) et de l'EMA 50 (0,83499).</td><td>m15 : juste au-dessus des deux EMA. Boîte de 6,5 pips seulement, prix à 80 %.</td><td><span class="pill neu">À noter</span></td></tr>
+</tbody></table></div>
+
+<h3 style="margin:18px 0 8px">Cohérence entre les paires</h3>
+<div class="tw"><table style="min-width:560px">
+<thead><tr><th>Calcul</th><th class="num">Résultat</th><th>Paire</th><th class="num">Relevé</th><th class="num">Écart</th></tr></thead>
+<tbody>
+<tr><td>AUDUSD × USDJPY</td><td class="num">105,355</td><td>AUDJPY</td><td class="num">105,354</td><td class="num">0,0 pips</td></tr>
+<tr><td>EURUSD ÷ AUDUSD</td><td class="num">1,65519</td><td>EURAUD</td><td class="num">1,65521</td><td class="num">0,2 pips</td></tr>
+<tr><td>GBPUSD ÷ AUDUSD</td><td class="num">1,97816</td><td>GBPAUD</td><td class="num">1,97815</td><td class="num">0,1 pips</td></tr>
+<tr><td>EURUSD ÷ GBPUSD</td><td class="num">0,83673</td><td>EURGBP</td><td class="num">0,83675</td><td class="num">0,2 pips</td></tr>
+<tr><td>EURUSD × USDJPY</td><td class="num">174,382</td><td>EURJPY</td><td class="num">174,391</td><td class="num">0,9 pips</td></tr>
+<tr><td>AUDUSD ÷ AUDNZD</td><td class="num">0,54012</td><td>NZDUSD</td><td class="num">0,54004</td><td class="num">0,8 pips</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">Écarts d'un pip ou moins : mes données sont cohérentes entre elles.</p>
+
+<h2 id="suite">La suite : aujourd'hui, la Fed et la BoJ</h2>
+<div class="tl">
+  <div><span class="t"><b>15h00</b></span><span><b>Fin de la boîte.</b> Je recalcule les niveaux dès que tu m'envoies de nouvelles captures. Allemagne : production industrielle d'octobre (prévu −0,1 % m/m, précédent +0,7 %).</span></div>
+  <div><span class="t"><b>15h45</b></span><span>France : balance commerciale (prévu −6,4 Md, précédent −7,3 Md).</span></div>
+  <div><span class="t"><b>18h30</b></span><span>Allemagne : adjudication Schatz 2 ans (précédent 3,100 %).</span></div>
+  <div><span class="t"><b>19h00</b></span><span>États-Unis : NFIB, optimisme des petites entreprises (prévu 98,0, précédent 97,8).</span></div>
+  <div><span class="t"><b>21h15</b></span><span>États-Unis : ADP hebdomadaire (précédent +21 000).</span></div>
+  <div><span class="t"><b>21h30</b></span><span>États-Unis : balance commerciale d'octobre (prévu −119,3 Md$, précédent −105,0 Md$), productivité T3 (prévu 3,6 %, précédent 1,4 %), coûts unitaires du travail (prévu −0,7 %, précédent 1,2 %). Canada : balance commerciale (prévu 4,90 Md, précédent 5,35 Md).</span></div>
+  <div><span class="t"><b>Jeu. 03h00</b></span><span><b>Décision de la Fed</b> et projections. Conférence de Warsh juste après. Ce soir, la boîte de demain remplace celle d'aujourd'hui à 07h.</span></div>
+  <div><span class="t"><b>17–18 déc.</b></span><span>BoJ : décision vendredi 18. Un « hike and sell » est le risque cité par investingLive si le message de Ueda reste vague.</span></div>
+</div>
+<p class="note">L'indice « Economy Watchers » japonais (prévu 45,7, précédent 46,1) tombait à 13h : je n'ai pas le chiffre.</p>
+
+<h2 id="ecarts">Écarts entre sources</h2>
+<div class="tw"><table style="min-width:700px">
+<thead><tr><th>Sujet</th><th>Source A</th><th>Source B</th><th>Ce que je garde</th></tr></thead>
+<tbody>
+<tr><td><b>Probabilité d'une hausse de la Fed</b></td><td>Coinotag, 5 déc. : 100 % de hausse, dont 95,6 % pour 25 pb et 4,4 % pour 50 pb</td><td>Reuters, 8 déc. : « largement attendue » à +25 pb, sans probabilité chiffrée ; un autre article de la semaine donne 94 %</td><td>+25 pb quasi acquis. Le pourcentage exact change selon la source et le jour.</td></tr>
+<tr><td><b>PIB japonais</b></td><td>Ton calendrier et investingLive, 8 déc. : −0,8 % annualisé</td><td>Morningstar, 16 nov. : −0,1 % annualisé</td><td>Pas de conflit : c'est la révision. Le −0,1 % est la première estimation.</td></tr>
+<tr><td><b>Salaires japonais</b></td><td>Ton calendrier : revenu salarial total +3,6 % (nominal)</td><td>investingLive : salaires réels +0,9 %</td><td>Deux mesures différentes ; je garde les deux.</td></tr>
+<tr><td><b>Articles du 8 décembre 2025</b></td><td>PIB japonais −2,3 % (Reuters, Bloomberg, Trading Economics) ; exportations chinoises +5,9 % ; pétrole « près d'un plus haut de deux semaines » ; « Morning Bid » avec une Fed qui baisse</td><td>Sources de 2026 ci-dessus</td><td>Tous écartés : ils sortent en tête de recherche pour « 8 déc. » mais datent de 2025.</td></tr>
+<tr><td><b>Or</b></td><td>Boîte de ta capture OANDA : haut 3 804,85</td><td>Mon flux Twelve Data : haut 3 795,35 ; un site de marché donne « 3 803,40 » lundi, alors que mon flux au comptant est à 3 759 à la clôture américaine</td><td>La capture pour la boîte de l'or. L'écart avec le site vient probablement du contrat à terme contre le comptant ; je ne l'ai pas vérifié.</td></tr>
+<tr><td><b>S&amp;P 500</b></td><td>Clôture de lundi : 7 222,54</td><td>Ta capture, CFD à 12h55 : 7 253,32</td><td>Pas un conflit : autre instrument, autre heure.</td></tr>
+</tbody></table></div>
+
+<h2 id="limites">Limites</h2>
+<ul>
+  <li>La boîte du jour n'est pas terminée. Je n'ai pas reçu de captures de USDCAD, EURCAD, GBPJPY, EURNZD ni de pétrole.</li>
+  <li>Les liens de cause (l'AUD au moment du NAB, l'or à 09h–10h) sont des coïncidences d'horaire sur des barres d'une heure : je ne connais pas l'ordre des événements dans l'heure.</li>
+  <li>Le score de régime a 13 lignes qui ne sont pas indépendantes ; les seuils sont les miens. Ce n'est pas un signal de trading.</li>
+  <li>Le bulletin de notes couvre 8 appels sur un seul jour : c'est un début de suivi, pas une statistique.</li>
+  <li>La baisse du PIB japonais, le détail de la révision, les salaires réels (+0,9 %) et la hausse des importations de brut chinoises ne reposent chacun que sur un article.</li>
+  <li>Les tendances viennent de ton réglage (EMA 20 et 50) lu sur tes captures. Je ne les ai pas recalculées.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul class="src">
+  <li>Tes 35 captures TradingView du 8 déc. (12h29 à 13h09, UTC+8) et tes deux messages.</li>
+  <li>Twelve Data : barres horaires de 13 instruments (FX et or), relevées vers 13h15.</li>
+  <li><a href="https://www.abc.net.au/news/2026-12-08/rba-interest-rates-asx-markets-live-updates/107469304">ABC News, 8 déc. 2026 : la RBA maintient 4,85 %</a></li>
+  <li><a href="https://investinglive.com/central-banks/rba-leaves-cash-rate-unchanged-at-4-85-as-widely-expected/">investingLive : décision de la RBA (vote unanime, ton)</a> · <a href="https://investinglive.com/central-banks/bullock-says-rba-s-job-not-done-unsure-if-4-85-is-restrictive-enough/">Bullock : « le travail n'est pas terminé »</a></li>
+  <li><a href="https://investinglive.com/news/investinglive-asia-pacific-market-news-asian-stocks-shake-off-early-tech-jitters/">investingLive, 8 déc. 2026 : Asie-Pacifique (PIB japonais, Chine, Nikkei)</a></li>
+  <li><a href="https://wtaq.com/2026/12/07/asian-shares-extend-slump-as-ai-jitters-weigh-oil-aussie-dollar-fall/">Reuters via WTAQ, 8 déc. 2026 : Asie, dollar, Fed, pétrole</a></li>
+  <li><a href="https://wncy.com/2026/12/07/trading-day-ai-nvidia-jitters-set-gloomy-tone/">Reuters via WNCY, 7 déc. 2026 : Wall Street, Tesla–SpaceX</a></li>
+  <li><a href="https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-nasdaq-drops-1-49-s-p-500-slips-1-02-as-nvidia">Around Prague, 7 déc. 2026 : clôture de Wall Street et VIX</a> · <a href="https://stockmarketwatch.com/digest/2026-12-07">Market Digest, 7 déc. 2026</a></li>
+  <li><a href="https://en.coinotag.com/fed-rate-hike-december-fomc-25-basis-points">Coinotag, 5 déc. 2026 : probabilités de la Fed</a> · <a href="https://www.fxstreet.com/analysis/dollar-faces-fed-test-as-markets-price-in-aggressive-tightening-202612041324">FXStreet, 4 déc. 2026</a> · <a href="https://www.money365.market/articles/fed-december-2026-meeting-preview">Money365 : fourchette actuelle</a></li>
+  <li><a href="https://www.morningstar.com/news/dow-jones/202611151480/japans-economy-contracts-amid-inflation-squeeze-update">Morningstar, nov. 2026 : PIB japonais, première estimation</a> · <a href="https://admiralmarkets.com/analytics/traders-blog/boj-rate-decision-december-2026-preview">Admiral Markets : BoJ des 17 et 18 déc.</a></li>
+  <li><a href="https://www.nab.com.au/content/dam/nab/documents/news/NAB%20Business%20Survey%20October.pdf">NAB, octobre 2026 : confiance à −15</a></li>
+  <li><a href="https://oilprice.com/Metals/Commodities/Gold-Posts-a-Third-Straight-Monthly-Loss-as-a-December-Fed-Hike-Looms.amp.html">Oilprice : or, troisième baisse mensuelle</a> · <a href="https://oilprice.com/Energy/Crude-Oil/Oil-Prices-Tumble-as-Demand-Fears-Overshadow-Hormuz-Risks.amp.html">Oilprice : pétrole, semaine du 4 déc.</a> · <a href="https://www.nationthailand.com/news/40074244">Nation Thailand : Brent au 3 déc.</a></li>
+</ul>
+
+<footer>Rapport d'information fondé sur tes captures, des données de marché et des articles publics. Ce n'est pas un conseil en investissement. Vérifie les niveaux sur ta plateforme avant toute décision.</footer>
+</div>
+</body>
+</html>

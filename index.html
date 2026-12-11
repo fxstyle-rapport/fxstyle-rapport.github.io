@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>FX Style · Rapport quotidien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* Plan : fond bleu-gris froid, encre marine, accent indigo ; vendeur = corail, acheteur = vert d'eau ; chiffres en mono */
+  --bg:#eaeff6;--card:#ffffff;--fg:#0e1a2b;--muted:#586a82;--line:#d8e0ec;--soft:#f3f6fb;
+  --accent:#3b4fdc;--accent-ink:#ffffff;--sell:#cf3f35;--buy:#0c8f6f;--warn:#a86b00;
+  --ok-bg:#dcf4ec;--ok-fg:#0a6b52;--bad-bg:#fde3e0;--bad-fg:#a82f26;--neu-bg:#e6ebf3;--neu-fg:#44546b;--warn-bg:#fdefd2;--warn-fg:#8a5600;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;
+  --z-on:#bfe8da;--z-neu:#dfe5ee;--z-mod:#f7dfae;--z-fr:#f4b9b2;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1220;--card:#121c2f;--fg:#e8eef9;--muted:#93a4bf;--line:#243148;--soft:#0f1829;
+  --accent:#8b9bff;--accent-ink:#0a1220;--sell:#ff7468;--buy:#3fd3a9;--warn:#e8aa3c;
+  --ok-bg:#12372f;--ok-fg:#6fe3c0;--bad-bg:#47201e;--bad-fg:#ff9a90;--neu-bg:#1d2a41;--neu-fg:#a9b8d0;--warn-bg:#44330f;--warn-fg:#f0c260;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;
+  --z-on:#16443a;--z-neu:#1c2840;--z-mod:#4a3a14;--z-fr:#552624;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1220;--card:#121c2f;--fg:#e8eef9;--muted:#93a4bf;--line:#243148;--soft:#0f1829;
+  --accent:#8b9bff;--accent-ink:#0a1220;--sell:#ff7468;--buy:#3fd3a9;--warn:#e8aa3c;
+  --ok-bg:#12372f;--ok-fg:#6fe3c0;--bad-bg:#47201e;--bad-fg:#ff9a90;--neu-bg:#1d2a41;--neu-fg:#a9b8d0;--warn-bg:#44330f;--warn-fg:#f0c260;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;
+  --z-on:#16443a;--z-neu:#1c2840;--z-mod:#4a3a14;--z-fr:#552624;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 calc(40px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.brand{font-weight:600;font-size:16px;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+.when{font:500 12px var(--mono);color:var(--muted);text-align:right}
+nav.tabs{position:sticky;top:0;z-index:5;margin:12px -4px 0;padding:8px 4px;background:var(--bg);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+nav.tabs a{text-align:center;text-decoration:none;color:var(--muted);font-weight:500;font-size:14px;padding:9px 4px;border-radius:10px;border:1px solid transparent}
+nav.tabs a[aria-current="page"]{background:var(--card);color:var(--fg);border-color:var(--line);font-weight:600;box-shadow:0 1px 0 var(--line)}
+.view{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.view[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.eyebrow{font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);margin-top:6px}
+.gauge{margin-top:44px}
+.gtrack{position:relative;height:14px;border-radius:99px;background:var(--z-neu);overflow:visible}
+.zone{position:absolute;top:0;bottom:0}
+.z-on{background:var(--z-on)}.z-neu{background:var(--z-neu)}.z-mod{background:var(--z-mod)}.z-fr{background:var(--z-fr)}
+.zone:first-child{border-radius:99px 0 0 99px}.zone:last-of-type{border-radius:0 99px 99px 0}
+.gm{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--fg)}
+.gm i{position:absolute;bottom:26px;left:50%;transform:translateX(-100%);padding-right:7px;font:500 11.5px var(--mono);font-style:normal;white-space:nowrap;color:var(--fg)}
+.gm.ghost{background:var(--muted);opacity:.8}.gm.ghost i{color:var(--muted);bottom:26px}
+.gm.ghost{height:22px}
+.gm.ghost i{transform:none;padding:0 0 0 7px;left:50%}
+.glabs{position:relative;height:18px;margin-top:8px}
+.zl{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.points li{display:grid;grid-template-columns:30px 1fr;gap:10px}
+.points .ic{width:30px;height:30px;border-radius:9px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:600 13px var(--mono);color:var(--accent)}
+.points b{font-weight:600}
+.tonight{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.tonight li{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.tonight li:first-child{border-top:0;padding-top:0}
+.tonight .t{font:600 13px var(--mono)}
+.watchrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.watch{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);text-decoration:none;color:var(--fg);border-top:3px solid var(--muted)}
+.watch.sell{border-top-color:var(--sell)}.watch.buy{border-top-color:var(--buy)}
+.wn{font-weight:600;font-size:14px}
+.wd{font:600 22px var(--mono);letter-spacing:-.02em}.wd small{font-size:12px;color:var(--muted);font-weight:500}
+.wl{font-size:12px;color:var(--muted);line-height:1.35}
+.nums{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.num{flex:0 0 auto;min-width:112px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.num span{font-size:11.5px;color:var(--muted)}.num b{font:600 15px var(--mono)}
+.num.up b{color:var(--buy)}.num.dn b{color:var(--sell)}
+details{border:0}
+details.more{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.more>summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font:500 20px var(--mono);color:var(--muted)}
+details.more[open]>summary::after{content:"\2212"}
+details.more>.in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.in ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;line-height:1.5}
+.pill.ok,.pill.bull{background:var(--ok-bg);color:var(--ok-fg)}
+.pill.bad,.pill.bear{background:var(--bad-bg);color:var(--bad-fg)}
+.pill.neu{background:var(--neu-bg);color:var(--neu-fg)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 13px var(--sans);padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip small{opacity:.75;margin-left:4px;font-family:var(--mono)}
+.pairs{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.pairs{grid-template-columns:1fr 1fr}}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pair[hidden]{display:none}
+.pair.flash{outline:2px solid var(--accent)}
+.pair header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pair h3{font-size:17px;font-weight:600}
+.pair .one{font-size:14px}
+.lad{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:center}
+.vl{font:600 13px var(--mono);text-align:right}
+.trk{position:relative;height:18px;display:block}
+.trk::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
+.bx{position:absolute;top:3px;height:12px;border-radius:4px;background:var(--neu-bg);border:1px solid var(--muted)}
+.t60{position:absolute;top:3px;height:12px;width:1px;background:var(--muted);opacity:.6}
+.t50{position:absolute;top:1px;height:16px;width:2px;margin-left:-1px;background:var(--accent)}
+.mk{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--fg);border:2px solid var(--card)}
+.mk.up{background:var(--buy)}.mk.dn{background:var(--sell)}
+.pair summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);list-style:none;padding:2px 0}
+.pair summary::-webkit-details-marker{display:none}
+.pair summary::before{content:"\25B8  "}
+.pair details[open] summary::before{content:"\25BE  "}
+.lv{display:flex;flex-direction:column;margin-top:8px}
+.lv>div{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.lv span{color:var(--muted)}.lv b{font:600 14px var(--mono)}
+.cp{font:600 12px var(--sans);padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}
+.cp.done{background:var(--ok-bg);color:var(--ok-fg);border-color:transparent}
+.tr{font-size:13px;color:var(--muted);margin-top:8px}
+.pair .note{margin-top:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px;align-items:center}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.k1{width:20px;height:10px;border-radius:3px;background:var(--neu-bg);border:1px solid var(--muted)}
+.k2{width:2px;height:14px;background:var(--accent)}
+.k3{width:1px;height:12px;background:var(--muted)}
+.k4{width:12px;height:12px;border-radius:50%;background:var(--fg)}
+form.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.calc .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:500}
+input,select{font:500 15px var(--mono);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--fg);width:100%;min-width:0}
+select{font-family:var(--sans)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{font:600 14px var(--sans);padding:9px;border-radius:9px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.seg button.sell[aria-pressed="true"]{color:var(--sell)}.seg button.buy[aria-pressed="true"]{color:var(--buy)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.res div{padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.res span{display:block;font-size:12px;color:var(--muted)}
+.res b{font:600 20px var(--mono);letter-spacing:-.01em}
+.res .big{grid-column:1/-1;background:var(--accent);border-color:var(--accent)}
+.res .big span,.res .big b{color:var(--accent-ink)}
+.res .big b{font-size:28px}
+.msg{font-size:13px;color:var(--warn-fg);background:var(--warn-bg);border-radius:10px;padding:8px 10px}
+.msg[hidden]{display:none}
+.btn{font:600 14px var(--sans);padding:11px 14px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.alerts{font:500 12.5px/1.6 var(--mono);white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;margin:0}
+.arch{display:flex;flex-direction:column;gap:8px}
+.arch a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg)}
+.arch a b{font-weight:600}.arch a span{font-size:13px;color:var(--muted);grid-column:1}
+.arch a em{font-style:normal;color:var(--accent);font-weight:600;font-size:13px;grid-row:1/3;grid-column:2;align-self:center}
+.chart{width:100%;height:auto;aspect-ratio:400/250;display:block;max-width:100%}
+.chart text{font-family:inherit;fill:var(--muted);font-size:10px}
+.chart .ax{stroke:var(--line);stroke-width:1}.chart .zero{stroke:var(--muted);stroke-width:1}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dt{stroke:var(--card);stroke-width:2}
+.chart .ev{stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.chart .lbl{font-weight:700;font-size:10.5px}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.sw.d2{border-top-style:dashed}.sw.d3{border-top-style:dotted}
+.s1{color:var(--s1)}.s2{color:var(--s2)}.s3{color:var(--s3)}.s4{color:var(--s4)}
+footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.card,.pair{transition:border-color .15s}}
+
+.tonight .tm{font:600 13px var(--mono)}
+.tzrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tzrow select,.tzrow input{font:500 13px var(--sans);padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:auto;max-width:100%}
+.tzrow input{width:84px;font-family:var(--mono)}
+.tzrow input[hidden]{display:none}
+.tzlab{font-size:12px;color:var(--muted)}
+.top{flex-wrap:wrap}
+nav.tabs{grid-template-columns:repeat(5,1fr)}
+nav.tabs a{font-size:13px;padding:9px 2px}
+.upd{border-left:4px solid var(--sell)}
+.upd .eyebrow{color:var(--sell)}
+.pos{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--muted)}
+.pos.sell{border-top-color:var(--sell)}.pos.buy{border-top-color:var(--buy)}
+.pos header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pos h3{font-size:17px;font-weight:600;display:inline}
+.pos .rk{font:600 12px var(--mono);color:var(--muted);margin-left:8px}
+.pos .sc{font:500 13px var(--mono);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.pos .sc b{font-size:18px;color:var(--fg)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.plan span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.plan b{font:600 14px var(--mono);overflow-wrap:anywhere}
+.pos summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);list-style:none}
+.pos summary::-webkit-details-marker{display:none}
+.pos summary::before{content:"\25B8  "}.pos details[open] summary::before{content:"\25BE  "}
+.crit{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.crit li{display:flex;gap:8px;align-items:baseline}
+.crit li::before{content:"\2713";font-weight:700;color:var(--buy);width:16px;flex:0 0 16px}
+.crit li.n::before{content:"\2715";color:var(--sell)}
+.crit li.n{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+.hist th,.hist td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.hist th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
+.num em{font-style:normal;font:500 11.5px var(--mono);color:var(--muted)}
+.num em.up{color:var(--buy)}.num em.dn{color:var(--sell)}
+.num b{font:600 15px var(--mono)}
+.num.up b,.num.dn b{color:var(--fg)}
+.tlc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+@media(max-width:420px){.top .when{text-align:left}}
+
+.rk-t{width:100%;border-collapse:collapse;font-size:13.5px}.rk-t td{padding:7px 4px;border-top:1px solid var(--line)}.rk-t td.num{font-family:var(--mono);text-align:right}
+.bil{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}.bil b{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="brand"><i></i>FX Style · Rapport quotidien</div>
+  <div class="tzrow"><label class="tzlab" for="tz" style="display:inline">Fuseau</label>
+    <select id="tz" aria-label="Fuseau horaire"><option value="cn">Chine (UTC+8)</option><option value="ma">Maroc (UTC+1)</option><option value="ml">Mali (UTC)</option><option value="utc">UTC</option><option value="x">Autre décalage…</option></select>
+    <input id="tzc" type="number" step="0.5" min="-12" max="14" value="0" aria-label="Décalage UTC en heures" hidden></div>
+  <div class="when" style="width:100%">Vendredi 11 déc. 2026 · boîte de <span class="t" data-u="2026-12-10T23:00">07h00</span> à <span class="t" data-u="2026-12-11T07:00">15h00</span> terminée · données à <span class="t" data-u="2026-12-11T07:15">15h15</span>, <span class="zn">heure de Shanghai</span></div></div>
+<nav class="tabs" aria-label="Pages"><a href="#aujourdhui">Aujourd’hui</a><a href="#positions">Positions</a><a href="#paires">Paires</a><a href="#outils">Outils</a><a href="#archives">Archives</a></nav>
+<main>
+<section class="view" id="v-aujourdhui">
+  <div class="card hero upd">
+    <p class="eyebrow">Rapport de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> · verdict en 20 secondes</p>
+    <h1>Risk-off franc : les actions chutent, le yen est recherché</h1>
+    <p class="sub">Wall Street a clôturé en baisse de 3 %, le Nikkei perd 3,8 % et le VIX dépasse 26. Les devises risquées (AUD, NZD) restent sous pression.</p>
+    <div class="gauge" role="img" aria-label="Score de risque +9 le 11 décembre, +4 le 10 décembre"><div class="gtrack"><span class="zone z-on" style="left:-1.92%;width:38.46%"></span><span class="zone z-neu" style="left:36.54%;width:26.92%"></span><span class="zone z-mod" style="left:63.46%;width:19.23%"></span><span class="zone z-fr" style="left:82.69%;width:19.23%"></span><span class="gm ghost" style="left:65.38%"><i style="transform:translateX(-100%);padding:0 7px 0 0">10 déc. +4</i></span><span class="gm" style="left:84.62%"><i style="transform:none;padding:0 0 0 7px">11 déc. +9</i></span></div><div class="glabs"><span class="zl" style="left:17.31%">Risk-on</span><span class="zl" style="left:50.00%">Neutre</span><span class="zl" style="left:73.08%">Modéré</span><span class="zl" style="left:92.31%">Franc</span></div></div>
+    <p class="note" style="margin-top:6px">Score +9 sur 13 : 11 indicateurs signalent la peur, 2 vont contre (USDJPY au-dessus de ses EMA, l’or en dessous). Détail dans Outils.</p>
+  </div>
+  <div class="card">
+    <p class="eyebrow">À retenir</p>
+    <ul class="points">
+      <li><span class="ic">1</span><span><b>Clôture de Wall Street :</b> S&amp;P 500 −2,91 %, Dow Jones −3,13 %, Nasdaq −3,03 %. Nvidia perd 5,5 %. Le VIX finit à 26,22 (+26,5 %).</span></li>
+      <li><span class="ic">2</span><span><b>Asie ce matin :</b> le Nikkei perd 3,76 %. Les croisés du yen et l’AUD ont baissé toute la boîte : AUDJPY de 105,13 à 104,74, AUDUSD sous 0,650.</span></li>
+      <li><span class="ic">3</span><span><b>Royaume-Uni à <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> :</b> PIB d’octobre à 0,0 % (attendu 0,1 %), production manufacturière −0,4 % (attendu 0,0 %). Une déception de plus pour la livre.</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Les 3 scénarios les mieux alignés</p>
+    <div class="watchrow"><a class="watch sell" href="#positions"><span class="wn">GBPJPY</span><span class="wd">3<small>/3</small></span><span class="wl">vendeur si cassure</span><span class="wl">50 % : 208,567</span></a><a class="watch buy" href="#positions"><span class="wn">EURAUD</span><span class="wd">3<small>/3</small></span><span class="wl">acheteur si cassure</span><span class="wl">50 % : 1,65828</span></a><a class="watch sell" href="#positions"><span class="wn">AUDJPY</span><span class="wd">3<small>/3</small></span><span class="wl">vendeur si cassure</span><span class="wl">50 % : 104,936</span></a></div>
+    <p class="note" style="margin-top:10px">Pas encore de cassure à <span class="t" data-u="2026-12-11T07:15">15h15</span> : ce sont des scénarios à surveiller, pas des entrées. Ce n’est pas un conseil : la décision et le risque sont à toi.</p>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Bilan des appels d’hier</p>
+    <ul class="bil"><li><b>EURGBP · vendeur</b>Entrée au 50 % à <span class="t" data-u="2026-12-10T17:45">01h45</span>, objectif atteint à <span class="t" data-u="2026-12-10T22:00">06h00</span> (+6,2 R). Mais le 60 % avait été touché de 0,1 pip dans la même bougie : selon la règle stricte, l’appel était invalidé.</li><li><b>AUDNZD · acheteur</b>Entrée au 50 % et stop dans la même bougie de <span class="t" data-u="2026-12-10T22:00">06h00</span> (−1 R).</li><li><b>EURAUD, GBPAUD (vendeur) · vendeur</b>Déjà invalidés avant <span class="t" data-u="2026-12-10T17:30">01h30</span>, pas d’entrée.</li><li><b>Les 9 autres</b>Le prix n’est jamais revenu au 50 % : pas d’entrée. GBPAUD acheteur, la meilleure configuration d’hier, a continué jusqu’à 1,99122 sans repasser par 1,98000.</li></ul>
+    <p class="note" style="margin-top:10px">À retenir : dans un risk-off fort, le prix revient rarement au 50 %. Hier, aucune entrée propre sur 11 appels valides.</p>
+  </div>
+  <div>
+    <p class="eyebrow" style="margin:4px 2px 8px">Chiffres du jour</p>
+    <div class="nums"><div class="num"><span>VIX</span><b>26,22</b><em class="up">+26,5 % · clôture</em></div><div class="num"><span>S&amp;P 500</span><b>7 046,57</b><em class="dn">−2,91 %</em></div><div class="num"><span>Dow Jones</span><b>49 148,59</b><em class="dn">−3,13 %</em></div><div class="num"><span>Nasdaq Composite</span><b>23 334,34</b><em class="dn">−3,03 %</em></div><div class="num"><span>Nikkei 225</span><b>57 564,39</b><em class="dn">−3,76 %</em></div><div class="num"><span>US 10 ans</span><b>4,891 %</b><em class="">−2,0 pb</em></div><div class="num"><span>Australie 10 ans</span><b>4,698 %</b><em class="">−1,5 pb</em></div><div class="num"><span>WTI</span><b>78,86 $</b><em class="dn">−3,10 %</em></div><div class="num"><span>Dollar Index</span><b>105,652</b><em class="">−0,04 % (<span class="t" data-u="2026-12-11T04:00" data-nm="1">12h</span>)</em></div><div class="num"><span>Or</span><b>3 664,4</b><em class="dn">−56 $ depuis <span class="t" data-u="2026-12-10T17:30">01h30</span></em></div></div>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Ce soir (<span class="zn">heure de Shanghai</span>)</p>
+    <ul class="tonight">
+      <li><span class="tm"><span class="t" data-u="2026-12-11T07:45">15h45</span></span><span>Inflation française de novembre (attendu −0,7 % sur le mois).</span><span class="pill neu">Moyen</span></li>
+      <li><span class="tm"><span class="t" data-u="2026-12-11T08:00">16h00</span></span><span>Chine : crédits et masse monétaire de novembre.</span><span class="pill neu">Moyen</span></li>
+      <li><span class="tm"><span class="t" data-u="2026-12-11T14:40">22h40</span></span><span>Discours de Goolsbee et Barkin (Fed), deux jours après la hausse de taux.</span><span class="pill warn">À suivre</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-positions" hidden>
+  <div class="card">
+    <p class="eyebrow">Scénarios à surveiller</p>
+    <p>La boîte vient de se fermer et aucune paire n’a encore cassé. Pour chaque paire, je prends le sens de la tendance H4 et je note 3 critères. Les niveaux servent seulement si la cassure arrive dans ce sens. Je ne suis pas conseillère financière : c’est un classement selon ta méthode, la décision est à toi.</p>
+  </div>
+  <div class="pairs"><article class="pos sell"><header><div><h3>GBPJPY · vendeur</h3><span class="rk">#1</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (208,374), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>208,374</b></div><div><span>Entrée (50 %)</span><b>208,567</b></div><div><span>Stop (60 % + 2 pips)</span><b>208,626</b></div><div><span>Risque</span><b>5,9 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (38,6 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (yen refuge)</li></ul></details></article><article class="pos buy"><header><div><h3>EURAUD · acheteur</h3><span class="rk">#2</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du haut de la boîte (1,66200), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>1,66200</b></div><div><span>Entrée (50 %)</span><b>1,65828</b></div><div><span>Stop (60 % + 2 pips)</span><b>1,65734</b></div><div><span>Risque</span><b>9,4 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (haussier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (74,4 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (AUD faible)</li></ul></details></article><article class="pos sell"><header><div><h3>AUDJPY · vendeur</h3><span class="rk">#3</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (104,741), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>104,741</b></div><div><span>Entrée (50 %)</span><b>104,936</b></div><div><span>Stop (60 % + 2 pips)</span><b>104,995</b></div><div><span>Risque</span><b>5,9 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (39,0 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (devise risquée contre yen refuge)</li></ul></details></article><article class="pos buy"><header><div><h3>GBPAUD · acheteur</h3><span class="rk">#4</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du haut de la boîte (1,99122), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>1,99122</b></div><div><span>Entrée (50 %)</span><b>1,98794</b></div><div><span>Stop (60 % + 2 pips)</span><b>1,98708</b></div><div><span>Risque</span><b>8,6 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (haussier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (65,6 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (AUD faible)</li></ul></details></article><article class="pos sell"><header><div><h3>EURJPY · vendeur</h3><span class="rk">#5</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (173,757), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>173,757</b></div><div><span>Entrée (50 %)</span><b>173,985</b></div><div><span>Stop (60 % + 2 pips)</span><b>174,051</b></div><div><span>Risque</span><b>6,6 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (45,7 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (yen refuge)</li></ul></details></article><article class="pos sell"><header><div><h3>AUDUSD · vendeur</h3><span class="rk">#6</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (0,64838), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>0,64838</b></div><div><span>Entrée (50 %)</span><b>0,64946</b></div><div><span>Stop (60 % + 2 pips)</span><b>0,64987</b></div><div><span>Risque</span><b>4,1 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (21,5 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (dollar fort, AUD risqué)</li></ul></details></article><article class="pos sell"><header><div><h3>EURUSD · vendeur</h3><span class="rk">#7</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (1,07596), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>1,07596</b></div><div><span>Entrée (50 %)</span><b>1,07705</b></div><div><span>Stop (60 % + 2 pips)</span><b>1,07746</b></div><div><span>Risque</span><b>4,2 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (21,7 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (dollar fort)</li></ul></details></article><article class="pos sell"><header><div><h3>NZDUSD · vendeur</h3><span class="rk">#8</span></div><span class="sc" aria-label="Score 3 sur 3"><b>3</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (0,53451), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>0,53451</b></div><div><span>Entrée (50 %)</span><b>0,53541</b></div><div><span>Stop (60 % + 2 pips)</span><b>0,53579</b></div><div><span>Risque</span><b>3,8 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (18,0 pips)</li><li class="y"><span class="sr">Oui : </span>Contexte dans le même sens (dollar fort, NZD risqué)</li></ul></details></article><article class="pos sell"><header><div><h3>AUDNZD · vendeur</h3><span class="rk">#9</span></div><span class="sc" aria-label="Score 2 sur 3"><b>2</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (1,21148), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>1,21148</b></div><div><span>Entrée (50 %)</span><b>1,21331</b></div><div><span>Stop (60 % + 2 pips)</span><b>1,21388</b></div><div><span>Risque</span><b>5,7 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (36,7 pips)</li><li class="n"><span class="sr">Non : </span>Contexte dans le même sens (pas de sens net)</li></ul></details></article><article class="pos sell"><header><div><h3>Or · vendeur</h3><span class="rk">#10</span></div><span class="sc" aria-label="Score 2 sur 3"><b>2</b>/3</span></header><p class="one">Attendre la cassure du bas de la boîte (3 642,59), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>3 642,59</b></div><div><span>Entrée (50 %)</span><b>3 666,18</b></div><div><span>Stop (60 % + 2 $)</span><b>3 672,89</b></div><div><span>Risque</span><b>6,7 $</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (baissier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (47,2 $)</li><li class="n"><span class="sr">Non : </span>Contexte dans le même sens (or vendu malgré la peur (dollar fort, ventes forcées))</li></ul></details></article><article class="pos buy"><header><div><h3>USDJPY · acheteur</h3><span class="rk">#11</span></div><span class="sc" aria-label="Score 2 sur 3"><b>2</b>/3</span></header><p class="one">Attendre la cassure du haut de la boîte (161,711), puis le retour au 50 %.</p><div class="plan"><div><span>Cassure à attendre</span><b>161,711</b></div><div><span>Entrée (50 %)</span><b>161,545</b></div><div><span>Stop (60 % + 2 pips)</span><b>161,491</b></div><div><span>Risque</span><b>5,3 pips</b></div></div><details><summary>Les 3 critères</summary><ul class="crit"><li class="y"><span class="sr">Oui : </span>Tendance H4 nette (haussier)</li><li class="y"><span class="sr">Oui : </span>Boîte assez large (33,2 pips)</li><li class="n"><span class="sr">Non : </span>Contexte dans le même sens (yen refuge, mais H4 haussier)</li></ul></details></article></div>
+  <div class="card">
+    <p class="eyebrow">À écarter</p>
+    <ul class="in" style="margin:0;padding-left:18px"><li><b>EURGBP</b> : tendance H4 en range, pas de sens clair.</li></ul>
+  </div>
+  <p class="note">Tendance H4 calculée avec les bougies Twelve Data (EMA 20 et 50, week-ends retirés). Elle peut différer légèrement de ton TradingView ; dis-moi si une paire ne correspond pas.</p>
+</section>
+
+<section class="view" id="v-paires" hidden>
+  <div class="card">
+    <p class="eyebrow">Les 12 boîtes de <span class="t" data-u="2026-12-10T23:00">07h00</span> à <span class="t" data-u="2026-12-11T07:00">15h00</span> (11 déc.)</p>
+    <p>Position du prix à la clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> : <b>0 %</b> = bas de la boîte, <b>100 %</b> = haut. Le trait bleu marque le 50 %.</p>
+  </div>
+  <div class="pairs"><article class="pair" id="p-GBPJPY" data-st="valid"><header><h3>GBPJPY</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 38,6 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 35 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:43.0%"></span></span><span class="vl">35 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T01:30">09h30</span>)</span><b>208,760</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T00:15">08h15</span>)</span><b>208,374</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>208,567 / 208,606</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>208,567 / 208,528</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 208,619, EMA 20 209,202, EMA 50 209,016.</p></details></article>
+<article class="pair" id="p-EURAUD" data-st="valid"><header><h3>EURAUD</h3><span class="pill ok">Scénario acheteur</span></header><p class="one">Boîte de 74,4 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 61 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:54.9%"></span></span><span class="vl">61 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T02:00">10h00</span>)</span><b>1,66200</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>1,65456</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>1,65828 / 1,65902</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>1,65828 / 1,65754</b></div></div><p class="tr"><span class="pill bull">Haussier</span> H4 : prix 1,65887, EMA 20 1,65203, EMA 50 1,64925.</p></details></article>
+<article class="pair" id="p-AUDJPY" data-st="valid"><header><h3>AUDJPY</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 39,0 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 39 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:45.1%"></span></span><span class="vl">39 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-10T23:15">07h15</span>)</span><b>105,131</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T02:00">10h00</span>)</span><b>104,741</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>104,936 / 104,975</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>104,936 / 104,897</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 104,972, EMA 20 105,666, EMA 50 105,796.</p></details></article>
+<article class="pair" id="p-GBPAUD" data-st="valid"><header><h3>GBPAUD</h3><span class="pill ok">Scénario acheteur</span></header><p class="one">Boîte de 65,6 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 48 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:49.0%"></span></span><span class="vl">48 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T02:00">10h00</span>)</span><b>1,99122</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>1,98466</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>1,98794 / 1,98860</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>1,98794 / 1,98728</b></div></div><p class="tr"><span class="pill bull">Haussier</span> H4 : prix 1,98717, EMA 20 1,97991, EMA 50 1,97571.</p></details></article>
+<article class="pair" id="p-EURJPY" data-st="valid"><header><h3>EURJPY</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 45,7 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 59 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:54.2%"></span></span><span class="vl">59 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T02:00">10h00</span>)</span><b>174,214</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T00:15">08h15</span>)</span><b>173,757</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>173,985 / 174,031</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>173,985 / 173,940</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 174,141, EMA 20 174,559, EMA 50 174,480.</p></details></article>
+<article class="pair" id="p-AUDUSD" data-st="valid"><header><h3>AUDUSD</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 21,5 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 62 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:55.4%"></span></span><span class="vl">62 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>0,65053</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T02:30">10h30</span>)</span><b>0,64838</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>0,64946 / 0,64967</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>0,64946 / 0,64924</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 0,65042, EMA 20 0,65556, EMA 50 0,65827.</p></details></article>
+<article class="pair" id="p-EURUSD" data-st="valid"><header><h3>EURUSD</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 21,7 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 90 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:68.3%"></span></span><span class="vl">90 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T01:45">09h45</span>)</span><b>1,07813</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>1,07596</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>1,07705 / 1,07726</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>1,07705 / 1,07683</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 1,07905, EMA 20 1,08298, EMA 50 1,08562.</p></details></article>
+<article class="pair" id="p-NZDUSD" data-st="valid"><header><h3>NZDUSD</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 18,0 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 94 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:70.2%"></span></span><span class="vl">94 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T06:45">14h45</span>)</span><b>0,53631</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T00:15">08h15</span>)</span><b>0,53451</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>0,53541 / 0,53559</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>0,53541 / 0,53523</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 0,53698, EMA 20 0,53926, EMA 50 0,54087.</p></details></article>
+<article class="pair" id="p-AUDNZD" data-st="valid"><header><h3>AUDNZD</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 36,7 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 6 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:30.0%"></span></span><span class="vl">6 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>1,21515</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T05:15">13h15</span>)</span><b>1,21148</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>1,21331 / 1,21368</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>1,21331 / 1,21295</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 1,21119, EMA 20 1,21566, EMA 50 1,21708.</p></details></article>
+<article class="pair" id="p-XAUUSD" data-st="valid"><header><h3>Or</h3><span class="pill ok">Scénario vendeur</span></header><p class="one">Boîte de 47,2 $ · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 46 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:48.3%"></span></span><span class="vl">46 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>3 689,76</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T04:00">12h00</span>)</span><b>3 642,59</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>3 666,18 / 3 670,89</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>3 666,18 / 3 661,46</b></div></div><p class="tr"><span class="pill bear">Baissier</span> H4 : prix 3 680,70, EMA 20 3 736,37, EMA 50 3 718,64.</p></details></article>
+<article class="pair" id="p-USDJPY" data-st="valid"><header><h3>USDJPY</h3><span class="pill ok">Scénario acheteur</span></header><p class="one">Boîte de 33,2 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 22 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:37.0%"></span></span><span class="vl">22 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T04:30">12h30</span>)</span><b>161,711</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-11T00:15">08h15</span>)</span><b>161,378</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>161,545 / 161,578</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>161,545 / 161,511</b></div></div><p class="tr"><span class="pill bull">Haussier</span> H4 : prix 161,379, EMA 20 161,187, EMA 50 160,723.</p></details></article>
+<article class="pair" id="p-EURGBP" data-st="none"><header><h3>EURGBP</h3><span class="pill neu">Pas de sens H4</span></header><p class="one">Boîte de 15,5 pips · clôture de <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span> à 75 % de la boîte</p><div class="lad"><span class="trk" aria-hidden="true"><span class="bx" style="left:27.3%;width:45.5%"></span><span class="t50" style="left:50.0%"></span><span class="mk" style="left:61.6%"></span></span><span class="vl">75 %</span></div><details><summary>Niveaux et tendance</summary><div class="lv"><div><span>Haut de boîte (<span class="t" data-u="2026-12-11T06:15">14h15</span>)</span><b>0,83497</b></div><div><span>Bas de boîte (<span class="t" data-u="2026-12-10T23:00">07h00</span>)</span><b>0,83342</b></div><div><span>Si cassure du bas : 50 % / 60 %</span><b>0,83420 / 0,83435</b></div><div><span>Si cassure du haut : 50 % / 60 %</span><b>0,83420 / 0,83404</b></div></div><p class="tr"><span class="pill neu">Range</span> H4 : prix 0,83468, EMA 20 0,83441, EMA 50 0,83478.</p></details></article></div>
+  <p class="note">Niveaux calculés sur des barres de 15 minutes Twelve Data : ils peuvent différer de quelques pips de ton flux TradingView.</p>
+</section>
+
+<section class="view" id="v-outils" hidden>
+  <div class="card">
+    <p class="eyebrow">Taille de position</p>
+    <p class="note" style="margin-bottom:12px">Entrée au 50 % (ou au dernier prix), stop au-delà du 60 %. Calcul indicatif : vérifie la valeur du pip et le spread chez ton courtier.</p>
+    <form class="calc" onsubmit="return false">
+      <label class="full">Paire<select id="c-pair"></select></label>
+      <div class="full seg" role="group" aria-label="Sens"><button type="button" id="c-sell" class="sell" aria-pressed="true">Vendeur</button><button type="button" id="c-buy" class="buy" aria-pressed="false">Acheteur</button></div>
+      <label>Capital ($)<input id="c-cap" inputmode="decimal" value="1000"></label>
+      <label>Risque (%)<input id="c-risk" inputmode="decimal" value="1"></label>
+      <label>Marge au-delà du 60 % (pips ou $)<input id="c-buf" inputmode="decimal" value="2"></label>
+      <label>Entrée<select id="c-entry"><option value="50">Au 50 %</option><option value="last">Au dernier prix</option></select></label>
+    </form>
+    <p class="msg" id="c-msg" hidden style="margin-top:10px"></p>
+    <div class="res" id="c-out">
+      <div class="big"><span>Taille de position</span><b id="o-lots">–</b></div>
+      <div><span>Risque réel</span><b id="o-risk">–</b></div><div><span>Stop à</span><b id="o-sp">–</b></div>
+      <div><span>Entrée</span><b id="o-entry">–</b></div><div><span>Stop (prix)</span><b id="o-stop">–</b></div>
+      <div style="grid-column:1/-1"><span>Rapport gain / risque jusqu’au bord de la boîte</span><b id="o-rr">–</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Alertes à copier</p>
+    <p class="note" style="margin-bottom:10px">Niveau de cassure, 50 % et 60 % des scénarios (V = vendeur, A = acheteur).</p>
+    <pre class="alerts" style="white-space:pre">Paire  Cassure  50 %  60 %
+GBPJPY V  208,374  208,567  208,606
+EURAUD A  1,66200  1,65828  1,65754
+AUDJPY V  104,741  104,936  104,975
+GBPAUD A  1,99122  1,98794  1,98728
+EURJPY V  173,757  173,985  174,031
+AUDUSD V  0,64838  0,64946  0,64967
+EURUSD V  1,07596  1,07705  1,07726
+NZDUSD V  0,53451  0,53541  0,53559
+AUDNZD V  1,21148  1,21331  1,21368
+Or V  3 642,59  3 666,18  3 670,89
+USDJPY A  161,711  161,545  161,511</pre>
+    <p style="margin-top:10px"><button class="btn" id="copyall" data-text="Paire  Cassure  50 %  60 %\nGBPJPY V  208,374  208,567  208,606\nEURAUD A  1,66200  1,65828  1,65754\nAUDJPY V  104,741  104,936  104,975\nGBPAUD A  1,99122  1,98794  1,98728\nEURJPY V  173,757  173,985  174,031\nAUDUSD V  0,64838  0,64946  0,64967\nEURUSD V  1,07596  1,07705  1,07726\nNZDUSD V  0,53451  0,53541  0,53559\nAUDNZD V  1,21148  1,21331  1,21368\nOr V  3 642,59  3 666,18  3 670,89\nUSDJPY A  161,711  161,545  161,511">Copier toutes les alertes</button></p>
+  </div>
+  <details class="more"><summary>Le score de risque, indicateur par indicateur</summary><div class="in">
+    <table class="rk-t"><tr><td>VIX</td><td class="num">26,22</td><td>au-dessus des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>S&amp;P 500</td><td class="num">7 046,57</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>Nasdaq</td><td class="num">−3,03 %</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>Nikkei 225</td><td class="num">57 564,39</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>US 10 ans</td><td class="num">4,891 %</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>Australie 10 ans</td><td class="num">4,698 %</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>Dollar Index</td><td class="num">105,652</td><td>au-dessus des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>AUDUSD</td><td class="num">0,65042</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>NZDUSD</td><td class="num">0,53698</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>AUDJPY</td><td class="num">104,972</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>EURJPY</td><td class="num">174,141</td><td>sous des EMA</td><td><span class="pill bad">Peur</span></td></tr><tr><td>USDJPY</td><td class="num">161,379</td><td>au-dessus des EMA</td><td><span class="pill ok">Contre</span></td></tr><tr><td>Or</td><td class="num">3 680,70</td><td>sous des EMA</td><td><span class="pill ok">Contre</span></td></tr></table>
+    <p class="note">Les 6 paires et l’or sont recalculés avec les bougies H4 Twelve Data. Pour le VIX, les indices, les taux et le Dollar Index, je compare le prix du jour aux EMA de tes captures du 10 déc. : l’écart est assez grand pour que le classement ne change pas. Tes captures de cet après-midi permettront de le confirmer.</p>
+  </div></details>
+  <details class="more"><summary>Fuseau horaire : comment ça marche</summary><div class="in"><ul>
+    <li>Toutes les heures du site se convertissent avec le sélecteur en haut. Ton choix reste enregistré sur cet appareil.</li>
+    <li>La boîte reste de <span class="t" data-u="2026-12-10T23:00">07h00</span> à <span class="t" data-u="2026-12-11T07:00">15h00</span> à Shanghai, soit <span class="t" data-u="2026-12-11T15:00">23h00</span> à <span class="t" data-u="2026-12-10T23:00">07h00</span> UTC.</li>
+    <li>Le Maroc est à UTC+1, sauf pendant le ramadan (UTC+0) : choisis alors Mali (UTC).</li>
+  </ul></div></details>
+</section>
+
+<section class="view" id="v-archives" hidden>
+  <div class="card">
+    <p class="eyebrow">Historique du risque</p>
+    <table class="hist"><thead><tr><th>Jour</th><th>Verdict</th><th>Score</th></tr></thead><tbody>
+      <tr><td>11 déc., <span class="t" data-u="2026-12-11T07:00" data-nm="1">15h</span></td><td>Risk-off franc</td><td>+9</td></tr>
+      <tr><td>10 déc., <span class="t" data-u="2026-12-11T11:00" data-nm="1">19h</span></td><td>Risk-off modéré, en baisse</td><td>+4</td></tr>
+      <tr><td>8 déc.</td><td>Risk-off modéré</td><td>+7</td></tr>
+    </tbody></table>
+  </div>
+  <div class="arch">
+    <a href="archives/2026-12-10.html"><b>10 décembre · site (mise à jour de <span class="t" data-u="2026-12-10T17:30">01h30</span>)</b><span>Fed, CPI, positions de la nuit du 10 au 11</span><em>Ouvrir</em></a>
+    <a href="archives/2026-12-10-long.html"><b>10 décembre · version longue</b><span>Fed, réaction bougie par bougie, 13 indicateurs</span><em>Ouvrir</em></a>
+    <a href="archives/2026-12-08.html"><b>8 décembre</b><span>Risk-off modéré (+7), avant la Fed</span><em>Ouvrir</em></a>
+    </div>
+</section>
+</main>
+<footer>Information fondée sur des données de marché (Twelve Data, TradingView, Investing.com). Ce n’est pas un conseil en investissement : vérifie les niveaux sur ta plateforme avant toute décision.</footer>
+</div>
+<script>window.PAIRS={"AUDJPY": {"name": "AUDJPY", "pip": 0.01, "dec": 3, "pv": 6.1939, "last": 104.89391, "side": "sell", "sell50": 104.93566, "sell60": 104.974654, "buy50": 104.93566, "buy60": 104.896666, "L": 104.74069, "H": 105.13063}, "AUDUSD": {"name": "AUDUSD", "pip": 0.0001, "dec": 5, "pv": 10, "last": 0.64971, "side": "sell", "sell50": 0.649455, "sell60": 0.64967, "buy50": 0.649455, "buy60": 0.64924, "L": 0.64838, "H": 0.65053}, "AUDNZD": {"name": "AUDNZD", "pip": 0.0001, "dec": 5, "pv": 5.3621, "last": 1.2117, "side": "sell", "sell50": 1.213315, "sell60": 1.213682, "buy50": 1.213315, "buy60": 1.212948, "L": 1.21148, "H": 1.21515}, "EURAUD": {"name": "EURAUD", "pip": 0.0001, "dec": 5, "pv": 6.4971, "last": 1.65909, "side": "buy", "sell50": 1.65828, "sell60": 1.659024, "buy50": 1.65828, "buy60": 1.657536, "L": 1.65456, "H": 1.662}, "GBPAUD": {"name": "GBPAUD", "pip": 0.0001, "dec": 5, "pv": 6.4971, "last": 1.98779, "side": "buy", "sell50": 1.98794, "sell60": 1.988596, "buy50": 1.98794, "buy60": 1.987284, "L": 1.98466, "H": 1.99122}, "EURGBP": {"name": "EURGBP", "pip": 0.0001, "dec": 5, "pv": 12.9156, "last": 0.83459, "side": "sell", "sell50": 0.834195, "sell60": 0.83435, "buy50": 0.834195, "buy60": 0.83404, "L": 0.83342, "H": 0.83497}, "EURUSD": {"name": "EURUSD", "pip": 0.0001, "dec": 5, "pv": 10, "last": 1.07792, "side": "sell", "sell50": 1.077045, "sell60": 1.077262, "buy50": 1.077045, "buy60": 1.0768280000000001, "L": 1.07596, "H": 1.07813}, "GBPJPY": {"name": "GBPJPY", "pip": 0.01, "dec": 3, "pv": 6.1939, "last": 208.50769, "side": "sell", "sell50": 208.56705, "sell60": 208.60565599999998, "buy50": 208.56705, "buy60": 208.528444, "L": 208.37402, "H": 208.76008}, "EURJPY": {"name": "EURJPY", "pip": 0.01, "dec": 3, "pv": 6.1939, "last": 174.02776, "side": "sell", "sell50": 173.98546, "sell60": 174.03114599999998, "buy50": 173.98546, "buy60": 173.939774, "L": 173.75703, "H": 174.21389}, "NZDUSD": {"name": "NZDUSD", "pip": 0.0001, "dec": 5, "pv": 10, "last": 0.53621, "side": "sell", "sell50": 0.5354099999999999, "sell60": 0.53559, "buy50": 0.5354099999999999, "buy60": 0.53523, "L": 0.53451, "H": 0.53631}, "USDJPY": {"name": "USDJPY", "pip": 0.01, "dec": 3, "pv": 6.1939, "last": 161.44992, "side": "buy", "sell50": 161.54458499999998, "sell60": 161.577812, "buy50": 161.54458499999998, "buy60": 161.511358, "L": 161.37845, "H": 161.71072}, "XAUUSD": {"name": "Or", "pip": 1.0, "dec": 2, "pv": 100, "last": 3664.42509, "side": "sell", "sell50": 3666.1768700000002, "sell60": 3670.894414, "buy50": 3666.1768700000002, "buy60": 3661.459326, "L": 3642.58915, "H": 3689.76459}};window.DEFAULT="GBPJPY";</script>
+<script>
+(function(){
+var TABS=["aujourdhui","positions","paires","outils","archives"];
+function show(){
+  var hh=(location.hash||"").replace("#","");
+  if(TABS.indexOf(hh)<0)hh="aujourdhui";
+  TABS.forEach(function(t){
+    var v=document.getElementById("v-"+t); if(v)v.hidden=(t!==hh);
+    var a=document.querySelector('nav.tabs a[href="#'+t+'"]'); if(a){ if(t===hh)a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show); show();
+
+/* ---- fuseau horaire ---- */
+var ZONES={cn:{n:"heure de Chine (UTC+8)",o:8},ma:{n:"heure du Maroc (UTC+1)",o:1},ml:{n:"heure du Mali (UTC)",o:0},utc:{n:"UTC",o:0}};
+var sel=document.getElementById("tz"),cust=document.getElementById("tzc");
+function pad(n){return (n<10?"0":"")+n}
+function ymd(ms){var d=new Date(ms);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+function fmtOff(o){return "UTC"+(o>=0?"+":"\u2212")+Math.abs(o)}
+function curOff(){
+  if(sel.value==="x"){var v=parseFloat(String(cust.value).replace(",","."));return isFinite(v)?Math.max(-12,Math.min(14,v)):0}
+  return ZONES[sel.value].o;
+}
+function applyTz(){
+  var o=curOff(), name=sel.value==="x"?("décalage "+fmtOff(o)):ZONES[sel.value].n;
+  cust.hidden=(sel.value!=="x");
+  document.querySelectorAll(".zn").forEach(function(e){e.textContent=name});
+  document.querySelectorAll(".t").forEach(function(e){
+    var p=e.dataset.u.split(/[-T:]/).map(Number);
+    var utc=Date.UTC(p[0],p[1]-1,p[2],p[3],p[4]);
+    var loc=utc+o*3600000, d=new Date(loc), m=d.getUTCMinutes();
+    var txt=pad(d.getUTCHours())+"h"+((e.dataset.nm&&m===0)?"":pad(m));
+    var diff=Math.round((ymd(loc)-ymd(utc+8*3600000))/86400000);
+    var inSvg=!!e.closest("svg");
+    if(diff!==0&&!inSvg)txt+=" ("+(diff<0?"\u2212":"+")+Math.abs(diff)+" j)";
+    e.textContent=txt;
+  });
+  try{localStorage.setItem("fx-tz",JSON.stringify({z:sel.value,c:cust.value}))}catch(e){}
+}
+try{var s=JSON.parse(localStorage.getItem("fx-tz")||"null");if(s&&(ZONES[s.z]||s.z==="x")){sel.value=s.z;if(s.c)cust.value=s.c}}catch(e){}
+sel.addEventListener("change",applyTz);cust.addEventListener("input",applyTz);applyTz();
+
+var chips=document.querySelectorAll(".chip");
+function filter(k){
+  chips.forEach(function(c){c.setAttribute("aria-pressed",c.dataset.f===k?"true":"false")});
+  document.querySelectorAll(".pair").forEach(function(p){p.hidden=!(k==="all"||p.dataset.st===k)});
+}
+chips.forEach(function(c){c.addEventListener("click",function(){filter(c.dataset.f)})});
+
+function copy(text,btn){
+  function ok(){var o=btn.textContent;btn.textContent="Copié";btn.classList.add("done");setTimeout(function(){btn.textContent=o;btn.classList.remove("done")},1200)}
+  function fb(){var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b)copy(b.dataset.copy,b)});
+var all=document.getElementById("copyall"); if(all)all.addEventListener("click",function(){copy(all.dataset.text.replace(/\\n/g,"\n"),all)});
+
+/* ---- calculateur ---- */
+var D=window.PAIRS, f=function(id){return document.getElementById(id)};
+var psel=f("c-pair"),cap=f("c-cap"),risk=f("c-risk"),buf=f("c-buf"),sideSell=f("c-sell"),sideBuy=f("c-buy");
+var entrySel=f("c-entry"), side="sell";
+Object.keys(D).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=D[k].name;psel.appendChild(o)});
+function nf(x,d){return x.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function save(){try{localStorage.setItem("ma-calc",JSON.stringify({cap:cap.value,risk:risk.value,buf:buf.value}))}catch(e){}}
+psel.value=window.DEFAULT;
+try{var s0=JSON.parse(localStorage.getItem("ma-calc")||"null");if(s0){cap.value=s0.cap;risk.value=s0.risk;buf.value=s0.buf}}catch(e){}
+function setSide(s){side=s;sideSell.setAttribute("aria-pressed",s==="sell");sideBuy.setAttribute("aria-pressed",s==="buy");calc()}
+function calc(){
+  var p=D[psel.value],c=parseFloat(String(cap.value).replace(",",".")),r=parseFloat(String(risk.value).replace(",",".")),b=parseFloat(String(buf.value).replace(",","."));
+  var msg=f("c-msg"),out=f("c-out"); msg.hidden=true;
+  if(!(c>0&&r>0&&b>=0)){out.hidden=true;return}
+  var l50=side==="sell"?p.sell50:p.buy50,l60=side==="sell"?p.sell60:p.buy60;
+  var entry=entrySel.value==="last"?p.last:l50;
+  var stop=side==="sell"?l60+b*p.pip:l60-b*p.pip;
+  var dist=side==="sell"?stop-entry:entry-stop;
+  var target=side==="sell"?p.L:p.H;
+  var reward=side==="sell"?entry-target:target-entry;
+  if(dist<=0){out.hidden=true;msg.hidden=false;msg.textContent="Le prix est déjà au-delà du stop : l’appel ne tient plus.";return}
+  var sp=dist/p.pip, rp=reward/p.pip, money=c*r/100, lots=Math.floor(money/(sp*p.pv)*100)/100;
+  out.hidden=false;
+  f("o-lots").textContent=nf(lots,2)+" lot";
+  f("o-risk").textContent=nf(lots*sp*p.pv,2)+" $";
+  f("o-entry").textContent=nf(entry,p.dec);
+  f("o-stop").textContent=nf(stop,p.dec);
+  f("o-sp").textContent=nf(sp,1)+(p.name==="Or"?" $":" pips");
+  f("o-rr").textContent=rp>0?nf(rp/sp,1)+" : 1":"objectif déjà dépassé";
+  if(sp<3)msg.hidden=false,msg.textContent="Stop de moins de 3 "+(p.name==="Or"?"$":"pips")+" : le spread peut déjà le toucher. Mets une marge plus grande.";
+  if(lots<0.01)msg.hidden=false,msg.textContent="Avec ce capital, le lot minimal (0,01) dépasse ton risque. Réduis le stop ou augmente le capital.";
+  save();
+}
+psel.addEventListener("change",function(){setSide(D[psel.value].side)});
+[cap,risk,buf,entrySel].forEach(function(e){e.addEventListener("input",calc)});
+sideSell.addEventListener("click",function(){setSide("sell")});sideBuy.addEventListener("click",function(){setSide("buy")});
+setSide(D[psel.value].side);
+})();
+</script>
+</body>
+</html>
