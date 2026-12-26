@@ -21,6 +21,7 @@ const regions=[...html.matchAll(/data-region="([^"]+)"/g)].map(m=>new Element(''
 const doc={getElementById:id=>nodes[id],createElement:()=>new Element(),querySelectorAll:s=>({'[data-page]':links,'main .page':pages,'[data-region]':regions}[s])};
 const events={};const ctx={window:{addEventListener:(n,fn)=>events[n]=fn},document:doc,location:{hash:''}};
 vm.createContext(ctx);vm.runInContext(read('data/catalog.js'),ctx);vm.runInContext(read('assets/app.js'),ctx);
+assert.equal(pages.length,8);
 for(const p of pages){ctx.location.hash='#'+p.id;events.hashchange();assert.equal(p.hidden,false);assert.equal(pages.filter(x=>!x.hidden).length,1);assert.equal(links.filter(x=>x.attributes['aria-current']==='page').length,1);}
 ctx.location.hash='#unknown';events.hashchange();assert.equal(nodes.overview.hidden,false);
 assert.equal(nodes['country-list'].children.length,15);
@@ -39,4 +40,4 @@ const keys=new Set();for(const o of ctx.window.FX_CATALOG.observations){assert(N
 for(const file of ['assets/styles.css','assets/app.js','data/catalog.js'])assert(fs.existsSync(path.join(root,file)));
 assert.equal(ctx.window.FX_CATALOG.archive.length,3);
 assert.equal(JSON.parse(read('data/observation.schema.json')).properties.status.enum.includes('verified'),true);
-console.log('PASS: 7 routes, unknown hash, region and combined search, empty state, archive and source filters, local assets and schema. DOM mock; no browser rendering.');
+console.log('PASS: 8 routes, unknown hash, region and combined search, empty state, archive and source filters, local assets and schema. DOM mock; no browser rendering.');
