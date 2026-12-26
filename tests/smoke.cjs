@@ -30,7 +30,12 @@ nodes['country-search'].value='not-found';nodes['country-search'].fire('input');
 nodes['country-search'].value='';nodes['country-search'].fire('input');regions.find(b=>b.dataset.region==='africa').fire('click');assert.equal(nodes['country-list'].children.length,3);
 nodes['archive-search'].value='2026-12-10';nodes['archive-search'].fire('input');assert.equal(nodes['archive-results'].textContent,'2 documents found');
 nodes['source-search'].value='World Bank';nodes['source-search'].fire('input');assert.equal(nodes['source-results'].textContent,'1 source found');
-assert.equal(nodes['observation-count'].textContent,0);
+assert.equal(nodes['observation-count'].textContent,9);
+assert.equal(nodes['observation-list'].children.length,3);
+nodes['indicator-select'].value='Life expectancy at birth';nodes['indicator-select'].fire('change');
+assert.equal(nodes['observation-list'].children.length,3);
+assert.equal(nodes['observation-list'].children[0].children[1].textContent,'79 years');
+const keys=new Set();for(const o of ctx.window.FX_CATALOG.observations){assert(Number.isFinite(o.value));assert.equal(o.status,'source-checked');assert.equal(o.publishedAt,null);assert(o.sourceUrl.startsWith('https://data.worldbank.org/country/'));const key=o.location+o.indicator+o.period;assert(!keys.has(key));keys.add(key);}
 for(const file of ['assets/styles.css','assets/app.js','data/catalog.js'])assert(fs.existsSync(path.join(root,file)));
 assert.equal(ctx.window.FX_CATALOG.archive.length,3);
 assert.equal(JSON.parse(read('data/observation.schema.json')).properties.status.enum.includes('verified'),true);

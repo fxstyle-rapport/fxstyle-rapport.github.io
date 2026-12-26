@@ -47,7 +47,14 @@
     },
     "retrievedAt": {
       "type": "string",
-      "format": "date-time"
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ]
     },
     "provider": {
       "type": "string",
@@ -62,7 +69,8 @@
       "enum": [
         "verified",
         "unverified",
-        "unavailable"
+        "unavailable",
+        "source-checked"
       ]
     }
   },
@@ -99,6 +107,22 @@
         "properties": {
           "value": {
             "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "source-checked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "number"
           }
         }
       }

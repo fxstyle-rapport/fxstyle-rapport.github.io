@@ -172,5 +172,114 @@ window.FX_CATALOG = {
       "status": "not-connected"
     }
   ],
-  "observations": []
+  "observations": [
+    {
+      "indicator": "GDP growth",
+      "location": "United States",
+      "value": 2.2,
+      "unit": "%",
+      "period": "2025",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/united-states",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "GDP per capita",
+      "location": "United States",
+      "value": 90026.516,
+      "unit": "USD (current)",
+      "period": "2025",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/united-states",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "Life expectancy at birth",
+      "location": "United States",
+      "value": 79,
+      "unit": "years",
+      "period": "2024",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/united-states",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "GDP growth",
+      "location": "China",
+      "value": 5,
+      "unit": "%",
+      "period": "2025",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/china",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "GDP per capita",
+      "location": "China",
+      "value": 13862,
+      "unit": "USD (current)",
+      "period": "2025",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/china",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "Life expectancy at birth",
+      "location": "China",
+      "value": 78,
+      "unit": "years",
+      "period": "2024",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/china",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "GDP growth",
+      "location": "Mali",
+      "value": 5.6,
+      "unit": "%",
+      "period": "2025",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/mali",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "GDP per capita",
+      "location": "Mali",
+      "value": 1195.856,
+      "unit": "USD (current)",
+      "period": "2025",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/mali",
+      "status": "source-checked"
+    },
+    {
+      "indicator": "Life expectancy at birth",
+      "location": "Mali",
+      "value": 61,
+      "unit": "years",
+      "period": "2024",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-26",
+      "provider": "World Bank — World Development Indicators",
+      "sourceUrl": "https://data.worldbank.org/country/mali",
+      "status": "source-checked"
+    }
+  ]
 };
